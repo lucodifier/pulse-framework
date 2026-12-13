@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE Framework — Whitepaper Oficial (v0.1)</title>
+  <style>
+    :root {
+      --bg-dark: #090B11;
+      --bg-card-dark: #111625;
+      --indigo: #4F46E5;
+      --indigo-light: #6366F1;
+      --indigo-soft: #EEF2FF;
+      --cyan: #0891B2;
+      --cyan-bright: #22D3EE;
+      --cyan-soft: #ECFEFF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #DC2626;
+      --rose-soft: #FEF2F2;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 17mm 18mm 17mm;
+      @top-left {
+        content: "PULSE FRAMEWORK — WHITEPAPER v0.1";
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #64748B;
+      }
+      @top-right {
+        content: "ENGENHARIA DE SOFTWARE NA ERA DA IA";
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #94A3B8;
+      }
+      @bottom-left {
+        content: "Padrão Aberto • github.com/lucodifier/pulse-framework";
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        color: #64748B;
+      }
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #4F46E5;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--slate-800);
+      background: #FFFFFF;
+      font-size: 9.6pt;
+      line-height: 1.56;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover {
+      width: 100%;
+      height: 100vh;
+      min-height: 297mm;
+      background: var(--bg-dark);
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20mm 18mm 18mm 18mm;
+      page-break-after: always;
+    }
+
+    .cover strong {
+      color: #FFFFFF;
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      z-index: 0;
+    }
+
+    .cover-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 11, 17, 0.88) 0%,
+        rgba(9, 11, 17, 0.45) 45%,
+        rgba(9, 11, 17, 0.94) 100%
+      );
+      z-index: 1;
+    }
+
+    .cover-top, .cover-mid, .cover-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.25);
+      padding-bottom: 14px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #A5B4FC;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cover-mid {
+      margin-top: 22mm;
+    }
+
+    .cover-kicker {
+      color: #22D3EE;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+      max-width: 165mm;
+    }
+
+    .cover-title span {
+      color: #22D3EE;
+    }
+
+    .cover-subtitle {
+      font-size: 12.5pt;
+      line-height: 1.55;
+      color: #CBD5E1;
+      max-width: 155mm;
+      margin-bottom: 24px;
+    }
+
+    .cover-quote {
+      border-left: 3px solid #22D3EE;
+      background: rgba(17, 22, 37, 0.78);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      max-width: 155mm;
+      font-size: 10.2pt;
+      color: #E2E8F0;
+      font-style: italic;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cover-pillar-pill {
+      background: rgba(17, 22, 37, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .cover-pillar-letter {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #22D3EE;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .cover-pillar-name {
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: #CBD5E1;
+      line-height: 1.25;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      padding-top: 14px;
+      font-size: 8.5pt;
+      color: #94A3B8;
+    }
+
+    .cover-meta strong {
+      color: #F1F5F9;
+      display: block;
+      font-size: 9pt;
+    }
+
+    /* ================= CONTENT TYPOGRAPHY ================= */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .section-kicker {
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--indigo-soft);
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-top: 16px;
+      margin-bottom: 7px;
+      line-height: 1.3;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.6pt;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-top: 12px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin-left: 18px;
+      margin-bottom: 9px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    strong {
+      color: var(--slate-900);
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 8.4pt;
+      background: var(--slate-100);
+      color: var(--indigo);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* ================= COMPONENTS ================= */
+    .lead {
+      font-size: 10.5pt;
+      color: var(--slate-600);
+      line-height: 1.58;
+      margin-bottom: 12px;
+    }
+
+    .callout {
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 10px 0 12px 0;
+      border-left: 4px solid var(--indigo);
+      background: var(--indigo-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout.tip {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .callout.warning {
+      border-left-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      color: var(--slate-900);
+    }
+
+    .callout.warning .callout-title { color: #991B1B; }
+    .callout.tip .callout-title { color: #065F46; }
+    .callout.amber .callout-title { color: #92400E; }
+
+    .formula-box {
+      background: var(--bg-dark);
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 7px 0 10px 0;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 8.4pt;
+      line-height: 1.55;
+      border-left: 4px solid var(--cyan-bright);
+      white-space: pre-wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin: 7px 0 11px 0;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 7.9pt;
+      line-height: 1.48;
+      white-space: pre;
+      overflow: hidden;
+      border: 1px solid #1E293B;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .code-label {
+      display: inline-block;
+      font-size: 7.3pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+
+    /* ================= TABLES ================= */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.6pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 9px;
+      font-size: 8.2pt;
+      letter-spacing: 0.02em;
+    }
+
+    td {
+      padding: 6.5px 9px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    .num {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-indigo { background: #E0E7FF; color: #3730A3; }
+
+    /* ================= CARDS & GRIDS ================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 11px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-dark {
+      background: var(--bg-dark);
+      color: #E2E8F0;
+      border-radius: 9px;
+      padding: 12px 14px;
+      border: 1px solid #1E293B;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-dark strong { color: #FFFFFF; }
+
+    .kpi-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 10px 11px;
+      text-align: center;
+    }
+
+    .kpi-card.danger { border-top-color: var(--rose); }
+    .kpi-card.warn { border-top-color: var(--amber); }
+    .kpi-card.ok { border-top-color: var(--emerald); }
+
+    .kpi-value {
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.15;
+    }
+
+    .kpi-card.danger .kpi-value { color: var(--rose); }
+    .kpi-card.warn .kpi-value { color: var(--amber); }
+    .kpi-card.ok .kpi-value { color: var(--emerald); }
+
+    .kpi-label {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: var(--slate-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 7.5pt;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* ================= FIGURES & IMAGES ================= */
+    .figure {
+      margin: 10px 0 12px 0;
+      background: var(--bg-dark);
+      border-radius: 10px;
+      padding: 8px;
+      border: 1px solid #1E293B;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .figure.square-img img {
+      max-height: 108mm;
+      width: auto;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 7.9pt;
+      color: #94A3B8;
+      text-align: center;
+      margin-top: 6px;
+      padding: 0 6px;
+    }
+
+    .figure-caption strong {
+      color: #E2E8F0;
+    }
+
+    .svg-box {
+      margin: 10px 0 12px 0;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ================= PILLAR BANNER ================= */
+    .pillar-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #090B11 0%, #171E36 100%);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      border-left: 5px solid var(--cyan-bright);
+    }
+
+    .pillar-letter-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22pt;
+      font-weight: 900;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .pillar-banner-title {
+      font-size: 16pt;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .pillar-banner-desc {
+      font-size: 8.8pt;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    /* ================= TOC ================= */
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--slate-200);
+      font-size: 9.2pt;
+    }
+
+    .toc-num {
+      font-weight: 800;
+      color: var(--indigo);
+      width: 26px;
+      display: inline-block;
+    }
+
+    .toc-title {
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .toc-desc {
+      font-size: 8pt;
+      color: var(--slate-500);
+      margin-left: 6px;
+    }
+
+    /* ================= TIMELINE STEPS ================= */
+    .step-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: flex-start;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .step-badge {
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .step-content {
+      flex: 1;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 7px;
+      padding: 7px 10px;
+    }
+
+    .step-content > strong {
+      display: block;
+      font-size: 9pt;
+      margin-bottom: 2px;
+    }
+
+    .step-content p {
+      margin: 0;
+      font-size: 8.5pt;
+      color: var(--slate-700);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<section class="cover">
+  <img class="cover-bg" src="assets/cover-hero.jpg" alt="PULSE Framework Cover Artwork" />
+  <div class="cover-gradient"></div>
+
+  <div class="cover-top">
+    <div class="cover-header">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 32" width="150" height="27" fill="none">
+        <defs>
+          <linearGradient id="pulse-grad-cover" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#818CF8"/>
+            <stop offset="100%" stop-color="#22D3EE"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="8" fill="url(#pulse-grad-cover)"/>
+        <path d="M5 17h5l3-8 4 14 3-6h7" stroke="#090B11" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="42" y="22" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0.08em" fill="#F8FAFC">PULSE</text>
+      </svg>
+      <span class="cover-badge">Whitepaper Oficial • v0.1 (RFC Pública)</span>
+    </div>
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-kicker">Padrão Aberto de Medição de Engenharia de Software</div>
+    <div class="cover-title">
+      PULSE Framework:<br/>
+      <span>Compreensão, Verificação e Governança</span> na Era da IA
+    </div>
+    <div class="cover-subtitle">
+      Por que métricas de volume de output colapsam quando o custo de gerar código tende a zero — e como os 5 pilares do PULSE permitem que times de engenharia escalem com agentes de IA sem perder o domínio intelectual, a estabilidade e a segurança do software.
+    </div>
+    <div class="cover-quote">
+      "DORA mede se você entrega rápido e com estabilidade. SPACE mede se o time está saudável. O <strong>PULSE</strong> mede se humanos ainda compreendem, governam e protegem o software que a IA ajuda a construir."
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-pillars">
+      <div class="cover-pillar-pill">
+        <div class="cover-pillar-letter">P</div>
+        <div class="cover-pillar-name">Production<br/>Lead Time</div>
+      </div>
+      <div class="cover-pillar-pill">
+        <div class="cover-pillar-letter">U</div>
+        <div class="cover-pillar-name">Understanding<br/>&amp; Domínio</div>
+      </div>
+      <div class="cover-pillar-pill">
+        <div class="cover-pillar-letter">L</div>
+        <div class="cover-pillar-name">Loop<br/>Verification</div>
+      </div>
+      <div class="cover-pillar-pill">
+        <div class="cover-pillar-letter">S</div>
+        <div class="cover-pillar-name">Security<br/>&amp; Quality</div>
+      </div>
+      <div class="cover-pillar-pill">
+        <div class="cover-pillar-letter">E</div>
+        <div class="cover-pillar-name">Engineering<br/>Harness</div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div>
+        <strong>Especificação Aberta v0.1</strong>
+        Dezembro de 2026 • Versionamento Semântico (SemVer)
+      </div>
+      <div style="text-align: right;">
+        <strong>Repositório &amp; Documentação Viva</strong>
+        github.com/lucodifier/pulse-framework
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMÁRIO EXECUTIVO E ÍNDICE ==================== -->
+<section>
+  <div class="section-kicker">Sumário Executivo</div>
+  <h1>Medindo o que realmente importa quando código fica barato</h1>
+
+  <p class="lead">
+    A adoção massiva de assistentes de código e agentes autônomos de IA derrubou o custo marginal de escrever software para próximo de zero. Essa transformação histórica tornou obsoletas as métricas tradicionais baseadas em volume de <em>output</em> — linhas de código, commits, pull requests abertos ou percentual de código gerado por IA — que agora medem apenas a <strong>velocidade de geração de dívida técnica</strong>.
+  </p>
+
+  <p>
+    O <strong>PULSE Framework</strong> é um padrão aberto de medição de engenharia de software projetado especificamente para este novo paradigma. Ele não substitui frameworks consagrados como <strong>DORA</strong> ou <strong>SPACE</strong>; em vez disso, adiciona a camada operacional de <strong>compreensão humana, verificação de loop, segurança estrutural e força de harness</strong> que faltava para governar sistemas construídos em parceria com IA.
+  </p>
+
+  <div class="grid-3">
+    <div class="kpi-card">
+      <div class="kpi-value">5 Pilares</div>
+      <div class="kpi-label">Sistema de Tensões</div>
+      <div class="kpi-sub">Lidos sempre em conjunto</div>
+    </div>
+    <div class="kpi-card ok">
+      <div class="kpi-value">1 Semana</div>
+      <div class="kpi-label">Protocolo MVP</div>
+      <div class="kpi-sub">1 indicador prático por pilar</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-value">Zero</div>
+      <div class="kpi-label">Vigilância Individual</div>
+      <div class="kpi-sub">Cláusula Anti-Militarização</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Tese Central do PULSE</div>
+    Antes da IA, o gargalo da engenharia de software era <strong>escrever código</strong>. Agora, o gargalo é <strong>especificar, validar, revisar e manter a compreensão do sistema viva</strong> na cabeça das pessoas que respondem por ele em produção.
+  </div>
+
+  <h2>Índice do Whitepaper</h2>
+  <ul class="toc-list">
+    <li class="toc-item"><div><span class="toc-num">01</span><span class="toc-title">O Novo Gargalo da Engenharia de Software</span><span class="toc-desc">— Manifesto e comparativo de mercado (DORA, SPACE, DX, GitClear, DRIVE)</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">02</span><span class="toc-title">Os 5 Modos de Falha Silenciosos</span><span class="toc-desc">— Bus Factor Zero, Vibe Loop, Ilusão da Velocidade, Segurança e Harness</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">03</span><span class="toc-title">Arquitetura do PULSE: O Sistema de Tensões</span><span class="toc-desc">— Mapa integrado dos 5 pilares e catálogo completo de 13 métricas</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">04</span><span class="toc-title">Pilar P — Production Lead Time</span><span class="toc-desc">— Lead Time Líquido, Incidentes Pós-Deploy e MTTR Fatiado</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">05</span><span class="toc-title">Pilar U — Understanding</span><span class="toc-desc">— Bus Factor Efetivo, Architecture Walkthroughs e Time to Understand (TTU)</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">06</span><span class="toc-title">Pilar L — Loop Verification</span><span class="toc-desc">— Code Churn, Taxa de Correção Cega e Razão de Fadiga de Review</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">07</span><span class="toc-title">Pilar S — Security &amp; Quality</span><span class="toc-desc">— Densidade de Vulnerabilidades, Escape de Segurança e Code Clones</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">08</span><span class="toc-title">Pilar E — Engineering Harness</span><span class="toc-desc">— Taxa de Captura Pré-Review, Spec-First Rate e automação de CI</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">09</span><span class="toc-title">Estudo de Caso Integrado: Squad Checkout (3 Meses)</span><span class="toc-desc">— Baseline, intervenção no Harness e estabilização longitudinal</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">10</span><span class="toc-title">Protocolo de Adoção MVP em 1 Semana</span><span class="toc-desc">— Roteiro de 5 dias úteis, coleta sem burocracia e calibração de janelas</span></div></li>
+    <li class="toc-item"><div><span class="toc-num">11</span><span class="toc-title">Governança, Guardrails e Cláusula Anti-Militarização</span><span class="toc-desc">— Proteção contra a Lei de Goodhart, SemVer e governança aberta</span></div></li>
+  </ul>
+</section>
+
+<!-- ==================== SEÇÃO 1: O NOVO GARGALO ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 01 • Contexto e Posicionamento</div>
+  <h1>O Novo Gargalo da Engenharia de Software</h1>
+
+  <p>
+    Durante décadas, a escassez central da indústria de software foi a capacidade de traduzir intenções de negócio em código funcional. Nesse cenário, medir velocidade de produção até o deploy era um proxy razoável de entrega de valor, pois o próprio esforço humano de escrever código impunha um ritmo natural de reflexão, entendimento arquitetural e revisão.
+  </p>
+
+  <p>
+    Com a popularização de LLMs e agentes autônomos de codificação, essa premissa quebrou definitivamente. O gargalo deslocou-se em três frentes simultâneas:
+  </p>
+
+  <ul>
+    <li><strong>De escrita para especificação e verificação:</strong> gerar centenas de linhas leva segundos; garantir que elas respeitam invariantes de domínio, segurança e arquitetura continua exigindo rigor cognitivo humano ou validação automatizada robusta.</li>
+    <li><strong>Inversão do peso do DORA:</strong> métricas de velocidade (<em>Deployment Frequency</em> e <em>Lead Time</em> bruto) tornaram-se triviais de inflar artificialmente por meio de PRs gerados em massa. Em contrapartida, métricas de estabilidade (<em>Change Failure Rate</em> e <em>MTTR</em>) ganharam importância crítica.</li>
+    <li><strong>Descolamento entre output e entendimento:</strong> pela primeira vez na história da engenharia de software, um time consegue colocar sistemas inteiros em produção sem que nenhum engenheiro humano detenha o modelo mental completo do seu funcionamento.</li>
+  </ul>
+
+  <h2>Arquitetura Complementar: DORA + SPACE + PULSE</h2>
+  <div class="svg-box">
+    <svg viewBox="0 0 680 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- DORA -->
+      <rect x="10" y="18" width="195" height="114" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="10" y="18" width="195" height="28" rx="10" fill="#334155"/>
+      <text x="107" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">DORA</text>
+      <text x="107" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">Entrega &amp; Estabilidade</text>
+      <text x="107" y="82" text-anchor="middle" font-size="8.2" fill="#475569">Deployment Frequency</text>
+      <text x="107" y="96" text-anchor="middle" font-size="8.2" fill="#475569">Lead Time • CFR • MTTR</text>
+      <text x="107" y="116" text-anchor="middle" font-size="7.8" font-style="italic" fill="#64748B">"Entregamos rápido e estável?"</text>
+
+      <!-- Plus 1 -->
+      <text x="223" y="82" text-anchor="middle" font-size="20" font-weight="800" fill="#6366F1">+</text>
+
+      <!-- SPACE -->
+      <rect x="242" y="18" width="195" height="114" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="242" y="18" width="195" height="28" rx="10" fill="#334155"/>
+      <text x="339" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">SPACE</text>
+      <text x="339" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">Saúde &amp; Experiência</text>
+      <text x="339" y="82" text-anchor="middle" font-size="8.2" fill="#475569">Satisfação • Performance</text>
+      <text x="339" y="96" text-anchor="middle" font-size="8.2" fill="#475569">Atividade • Comunicação • Fluxo</text>
+      <text x="339" y="116" text-anchor="middle" font-size="7.8" font-style="italic" fill="#64748B">"O time está saudável?"</text>
+
+      <!-- Plus 2 -->
+      <text x="455" y="82" text-anchor="middle" font-size="20" font-weight="800" fill="#6366F1">+</text>
+
+      <!-- PULSE -->
+      <rect x="474" y="12" width="196" height="126" rx="10" fill="#090B11" stroke="#6366F1" stroke-width="2"/>
+      <rect x="474" y="12" width="196" height="30" rx="10" fill="#4F46E5"/>
+      <text x="572" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">PULSE FRAMEWORK</text>
+      <text x="572" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22D3EE">Domínio &amp; Governança na Era IA</text>
+      <text x="572" y="79" text-anchor="middle" font-size="8.2" fill="#CBD5E1">Lead Time Líquido • Bus Factor</text>
+      <text x="572" y="93" text-anchor="middle" font-size="8.2" fill="#CBD5E1">Vibe Loop • Segurança • Harness</text>
+      <text x="572" y="117" text-anchor="middle" font-size="7.8" font-style="italic" fill="#A5B4FC">"Ainda compreendemos e protegemos?"</text>
+    </svg>
+  </div>
+
+  <h2>Posicionamento Comparativo no Mercado</h2>
+  <p>
+    A tabela abaixo posiciona o PULSE frente aos principais frameworks e ferramentas de medição de engenharia atualmente utilizados pela indústria:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 21%;">Framework / Ferramenta</th>
+        <th style="width: 39%;">O que mede hoje</th>
+        <th style="width: 40%;">Onde falha na era da IA (e onde o PULSE atua)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>DORA</strong></td>
+        <td>5 métricas de entrega: <em>Lead Time</em>, <em>Deployment Frequency</em>, <em>Failed Deployment Recovery Time</em>, <em>Change Fail Rate</em> e <em>Deployment Rework Rate</em>.</td>
+        <td>Não separa trabalho humano de código gerado por IA, não mede custo de diagnóstico pós-deploy e pode ser inflado por pequenos PRs gerados em massa.</td>
+      </tr>
+      <tr>
+        <td><strong>SPACE</strong></td>
+        <td>5 dimensões amplas: Satisfação, Performance, Atividade, Comunicação e Eficiência.</td>
+        <td>Conceitual e abrangente; não entrega métricas operacionais prontas para auditar trabalho de agentes autônomos ou <em>vibe coding</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>DX Core 4 + AI Measurement</strong></td>
+        <td>Unifica DORA, SPACE e DevEx, somando Utilização, Impacto e Custo (ROI) de licenças de IA.</td>
+        <td>Excelente para ROI e adoção de ferramentas, mas olha pouco para a perda de domínio técnico e intelectual do time sobre o sistema.</td>
+      </tr>
+      <tr>
+        <td><strong>GitClear (Diff Delta / Churn)</strong></td>
+        <td>Duplicação de código (clones), queda em refatoração (<em>moved lines</em>), <em>code churn</em> de curto prazo e atribuição por modelo de IA.</td>
+        <td>Mede com precisão os <em>sintomas</em> no repositório, mas não avalia se o time ainda raciocina sobre a arquitetura ou opera o sistema sem a IA.</td>
+      </tr>
+      <tr>
+        <td><strong>DRIVE (Cortex)</strong></td>
+        <td>Governança organizacional: <em>Delivery, Reliability, Initiatives, Vigilance, Efficiency</em>.</td>
+        <td>Foco executivo e organizacional; não captura o loop humano-agente dentro do dia a dia técnico da squad.</td>
+      </tr>
+      <tr>
+        <td><strong>PULSE Framework</strong></td>
+        <td><strong>Sistema integrado de 5 pilares:</strong> Velocidade líquida, domínio intelectual humano, verificação de loop, segurança estrutural e força do <em>Engineering Harness</em>.</td>
+        <td><strong>Complemento direto:</strong> preenche a lacuna operacional entre a velocidade da IA e a sustentabilidade humana, com protocolo MVP de 1 semana e Cláusula Anti-Militarização.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== SEÇÃO 2: OS 5 PROBLEMAS ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 02 • Diagnóstico de Campo</div>
+  <h1>Os 5 Modos de Falha Silenciosos na Era da IA</h1>
+
+  <p class="lead">
+    A adoção acelerada de LLMs e agentes de código raramente quebra times de engenharia da noite para o dia. Em vez disso, ela introduz <strong>modos de falha silenciosos</strong> que métricas tradicionais só detectam meses depois, quando a arquitetura já se tornou opaca, frágil e cara de alterar.
+  </p>
+
+  <div class="card" style="margin-bottom: 9px; border-left: 4px solid #6366F1;">
+    <h3 style="margin-top: 0;">1. Bus Factor Zero (Dívida de Compreensão / Comprehension Debt)</h3>
+    <p><strong>O sintoma:</strong> O código entra em produção, o pipeline fica verde e os testes básicos passam — mas <strong>nenhum humano do time entende de fato a arquitetura, os invariantes ou os trade-offs</strong> daquela implementação. Ninguém saiu da empresa; o conhecimento simplesmente nunca existiu na cabeça de ninguém.</p>
+    <p style="margin-bottom: 0;"><strong>No dia a dia:</strong> Tudo parece estável até o primeiro incidente crítico às 2h da manhã ou uma mudança regulatória complexa, quando o time precisa fazer <em>engenharia reversa do próprio sistema</em>. <strong>Atuação PULSE:</strong> Pilar <strong>U</strong> (<em>Bus Factor Efetivo</em> e <em>Time to Understand</em>).</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 9px; border-left: 4px solid #F97316;">
+    <h3 style="margin-top: 0; color: #C2410C;">2. O Loop do Vibe Coding (Retrabalho por Opacidade)</h3>
+    <p><strong>O sintoma:</strong> Ao precisar ajustar uma regra de negócio ou corrigir um bug, o desenvolvedor não compreende com segurança o código anterior. Com medo de quebrar efeitos colaterais invisíveis, recorre novamente a prompts de IA para gerar mais código por cima até "parecer funcionar".</p>
+    <p style="margin-bottom: 0;"><strong>No dia a dia:</strong> Cada volta do loop empilha camadas de adaptação, condições defensivas e código morto. A complexidade cresce exponencialmente, transformando ajustes simples em ciclos imprevisíveis de tentativa e erro. <strong>Atuação PULSE:</strong> Pilar <strong>L</strong> (<em>Code Churn</em> e <em>Taxa de Correção Cega</em>).</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 9px; border-left: 4px solid #0891B2;">
+    <h3 style="margin-top: 0; color: #0E7490;">3. A Ilusão da Velocidade (e o Imposto de Verificação)</h3>
+    <p><strong>O sintoma:</strong> O tempo de escrita despenca de dias para minutos, mas o ganho evapora imediatamente nas etapas seguintes: PRs gigantes, filas de revisão congestionadas, fadiga de review (<em>rubber-stamping</em> / "LGTM" sem leitura profunda) e semanas de hotfixes pós-deploy.</p>
+    <p style="margin-bottom: 0;"><strong>No dia a dia:</strong> O gráfico executivo de <em>Lead Time Bruto</em> parece extraordinário, enquanto o time vive apagando incêndios em produção e revisando diffs de milhares de linhas. <strong>Atuação PULSE:</strong> Pilares <strong>P</strong> (<em>Lead Time Líquido</em>) e <strong>L</strong> (<em>Razão de Fadiga de Review</em>).</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 9px; border-left: 4px solid #DC2626;">
+    <h3 style="margin-top: 0; color: #B91C1C;">4. Segurança e Qualidade em Escala Industrial</h3>
+    <p><strong>O sintoma:</strong> Agentes de IA otimizam para fazer o caminho feliz funcionar rápido — mas frequentemente introduzem permissões excessivas (<em>over-privileged</em>), validações frágeis, dependências redundantes e duplicação de lógica (<em>code clones</em>).</p>
+    <p style="margin-bottom: 0;"><strong>No dia a dia:</strong> Sem barreiras automatizadas rigorosas, a superfície de ataque cresce proporcionalmente ao volume de código gerado, e a mesma vulnerabilidade ou regra de negócio acaba replicada em dezenas de arquivos. <strong>Atuação PULSE:</strong> Pilar <strong>S</strong> (<em>Densidade de Vulnerabilidades</em>, <em>Escape</em> e <em>Code Clones</em>).</p>
+  </div>
+
+  <div class="card" style="margin-bottom: 10px; border-left: 4px solid #059669;">
+    <h3 style="margin-top: 0; color: #047857;">5. Adoção de IA sem Harness (e o Paradoxo da Especialização)</h3>
+    <p><strong>O sintoma:</strong> Organizações cobram metas de adoção de ferramentas de IA (como "% de código gerado por IA") sem investir no <strong>Engineering Harness</strong> — especificações claras, testes de comportamento/contrato, tipagem estrita, análise estática e observabilidade.</p>
+    <p style="margin-bottom: 0;"><strong>No dia a dia:</strong> Acelerar a geração sem harness apenas <strong>acelera a entropia</strong>. Surge o <em>Paradoxo da Especialização</em>: seniores ficam presos atuando como compiladores humanos revisando código de máquina, enquanto juniores perdem a chance de construir modelos mentais sólidos. <strong>Atuação PULSE:</strong> Pilar <strong>E</strong> (<em>Captura Pré-Review</em> e <em>Spec-First Rate</em>).</p>
+  </div>
+
+  <div class="callout amber">
+    <div class="callout-title">A Causa Raiz Única</div>
+    Todos os cinco sintomas compartilham o mesmo mecanismo: <strong>a velocidade de produção de código descolou da capacidade humana (e automatizada) de verificar e compreender o sistema</strong>.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 3: ARQUITETURA DO SISTEMA DE TENSÕES ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 03 • Arquitetura do Framework</div>
+  <h1>O Sistema de Tensões dos 5 Pilares</h1>
+
+  <p>
+    O PULSE não é uma lista solta de KPIs; ele foi concebido como um <strong>sistema de tensões em equilíbrio</strong>. Nenhuma dimensão deve ser lida isoladamente: um ganho acelerado em <strong>P</strong> (velocidade) acompanhado de queda em <strong>U</strong> (compreensão), salto em <strong>L</strong> (churn) ou degradação em <strong>S</strong> (segurança) não representa produtividade — representa <strong>antecipação de dívida operacional</strong>.
+  </p>
+
+  <div class="svg-box" style="background: #090B11; border-color: #1E293B; padding: 14px;">
+    <svg viewBox="0 0 660 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Connecting Tension Lines -->
+      <polygon points="330,36 530,98 455,214 205,214 130,98" fill="rgba(99,102,241,0.10)" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <line x1="330" y1="36" x2="455" y2="214" stroke="#22D3EE" stroke-width="1" opacity="0.45"/>
+      <line x1="330" y1="36" x2="205" y2="214" stroke="#22D3EE" stroke-width="1" opacity="0.45"/>
+      <line x1="130" y1="98" x2="530" y2="98" stroke="#22D3EE" stroke-width="1" opacity="0.45"/>
+      <line x1="130" y1="98" x2="455" y2="214" stroke="#22D3EE" stroke-width="1" opacity="0.35"/>
+      <line x1="530" y1="98" x2="205" y2="214" stroke="#22D3EE" stroke-width="1" opacity="0.35"/>
+
+      <!-- Center Hub -->
+      <circle cx="330" cy="132" r="36" fill="#111625" stroke="#22D3EE" stroke-width="2"/>
+      <text x="330" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">PULSE</text>
+      <text x="330" y="142" text-anchor="middle" font-size="7.5" fill="#94A3B8">Leitura Integrada</text>
+
+      <!-- Node P (Top) -->
+      <rect x="245" y="10" width="170" height="46" rx="8" fill="#111625" stroke="#22D3EE" stroke-width="1.8"/>
+      <text x="330" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#22D3EE">P — Production Lead Time</text>
+      <text x="330" y="44" text-anchor="middle" font-size="8" fill="#CBD5E1">Velocidade líquida &amp; estabilidade</text>
+
+      <!-- Node U (Right Top) -->
+      <rect x="465" y="74" width="185" height="48" rx="8" fill="#111625" stroke="#818CF8" stroke-width="1.8"/>
+      <text x="557" y="94" text-anchor="middle" font-size="10.5" font-weight="800" fill="#818CF8">U — Understanding</text>
+      <text x="557" y="109" text-anchor="middle" font-size="8" fill="#CBD5E1">Bus Factor Efetivo &amp; TTU</text>
+
+      <!-- Node L (Right Bottom) -->
+      <rect x="395" y="192" width="190" height="48" rx="8" fill="#111625" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="490" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FBBF24">L — Loop Verification</text>
+      <text x="490" y="227" text-anchor="middle" font-size="8" fill="#CBD5E1">Churn, Vibe Loop &amp; Fadiga</text>
+
+      <!-- Node S (Left Bottom) -->
+      <rect x="75" y="192" width="190" height="48" rx="8" fill="#111625" stroke="#F87171" stroke-width="1.8"/>
+      <text x="170" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#F87171">S — Security &amp; Quality</text>
+      <text x="170" y="227" text-anchor="middle" font-size="8" fill="#CBD5E1">SAST/SCA, Escape &amp; Clones</text>
+
+      <!-- Node E (Left Top) -->
+      <rect x="10" y="74" width="185" height="48" rx="8" fill="#111625" stroke="#34D399" stroke-width="1.8"/>
+      <text x="102" y="94" text-anchor="middle" font-size="10.5" font-weight="800" fill="#34D399">E — Engineering Harness</text>
+      <text x="102" y="109" text-anchor="middle" font-size="8" fill="#CBD5E1">Captura Pré-Review &amp; Spec-First</text>
+    </svg>
+  </div>
+
+  <h2>Catálogo Mestre dos 13 Indicadores do PULSE</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 7%;">Pilar</th>
+        <th style="width: 28%;">Indicadores Oficiais</th>
+        <th style="width: 37%;">O que revelam na prática</th>
+        <th style="width: 28%;">Fontes de Dados</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-indigo">P</span></td>
+        <td>1. Lead Time Líquido (14d)<br/>2. Taxa de Incidentes Pós-Deploy<br/>3. MTTR Fatiado (MTTD + Fix)</td>
+        <td>Separa velocidade real de retrabalho parcelado no pós-deploy e expõe se o tempo de diagnóstico domina a recuperação.</td>
+        <td>Git, CI/CD, Jira/Linear, PagerDuty/Opsgenie, Postmortems</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-indigo">U</span></td>
+        <td>4. Bus Factor Efetivo<br/>5. Time to Understand (TTU)</td>
+        <td>Identifica <em>Bus Factor Zero</em> escondido atrás de commits de IA e mede o custo cognitivo de investigar incidentes.</td>
+        <td>Architecture Walkthroughs (30m), Timestamps de incidentes</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-amber">L</span></td>
+        <td>6. Code Churn (14–30d)<br/>7. Taxa de Correção Cega<br/>8. Razão de Fadiga de Review</td>
+        <td>Detecta o <em>Loop do Vibe Coding</em>, PRs gigantes aprovados em minutos ("LGTM") e retrabalho imediato pós-merge.</td>
+        <td><code>git log</code>, API GitHub/GitLab, tag <code>regenerated-ai</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">S</span></td>
+        <td>9. Densidade de Vulnerabilidades<br/>10. Taxa de Escape de Segurança<br/>11. Índice de Code Clones</td>
+        <td>Avalia se a aceleração amplia a superfície de ataque (IAM, SAST, SCA, segredos) ou multiplica código duplicado.</td>
+        <td>Semgrep, SonarQube, Trivy, Snyk, GHAS, Pentests/Runtime</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">E</span></td>
+        <td>12. Taxa de Captura Pré-Review<br/>13. Cobertura de Spec (<em>Spec-First</em>)</td>
+        <td>Mede o quanto o CI e as especificações (ADRs/RFCs) protegem a atenção humana contra alucinações e regressões.</td>
+        <td>Logs de CI/CD, comentários de PR, repositório de ADRs/RFCs</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 8.2pt; color: var(--slate-500);">
+    <em>Nota:</em> Nas próximas cinco seções, acompanharemos a mesma equipe real-hipotética — a <strong>Squad Checkout</strong> (6 engenheiros, alto uso de agentes de IA) — para demonstrar como os 5 pilares se conectam em cadeia de causa e efeito.
+  </p>
+</section>
+
+<!-- ==================== SEÇÃO 4: PILAR P ==================== -->
+<section class="page-break">
+  <div class="pillar-banner">
+    <div class="pillar-letter-box">P</div>
+    <div>
+      <div class="pillar-banner-title">Production Lead Time</div>
+      <div class="pillar-banner-desc">Corrige a distorção da velocidade bruta incluindo o custo real de estabilização, hotfixes e diagnóstico pós-deploy.</div>
+    </div>
+  </div>
+
+  <p>
+    O pilar <strong>P (Production Lead Time)</strong> é a ponte direta entre o PULSE e o <strong>DORA</strong>. Em times com alto uso de IA, o tempo entre abrir uma branch e subir em produção despenca — mas boa parte desse ganho é ilusória quando o sistema exige rodadas sucessivas de hotfixes e rollbacks logo após o deploy. O relógio do Lead Time bruto para no primeiro deploy; o trabalho real da engenharia só termina quando a mudança <strong>gera valor sem quebrar</strong>.
+  </p>
+
+  <div class="figure square-img">
+    <img src="assets/ilusao-da-velocidade.jpeg" alt="A Ilusão da Velocidade: Lead Time Bruto vs Lead Time Líquido" />
+    <div class="figure-caption"><strong>Figura 1 — A Ilusão da Velocidade:</strong> Contraste entre o que o gráfico executivo mostra (Lead Time Bruto) e o que o time realmente vive em produção (Lead Time Líquido + MTTD elevado).</div>
+  </div>
+
+  <h2>Métricas e Fórmulas Oficiais</h2>
+
+  <h3>1. Lead Time Líquido (Net Lead Time)</h3>
+  <div class="formula-box">Lead Time Líquido = Lead Time Bruto (spec/commit até produção)
+                  + Tempo total gasto em hotfixes ou rollbacks daquela mudança nos 14 dias seguintes</div>
+
+  <h3>2. Taxa de Incidentes Pós-Deploy e MTTR Fatiado</h3>
+  <p>
+    O PULSE fatia o <strong>MTTR</strong> tradicional em duas metades distintas: o tempo para <strong>descobrir o que quebrou</strong> (<em>MTTD</em>) e o tempo para <strong>aplicar a correção</strong> (<em>MTTR-Fix</em>). Quando o código é opaco, o <em>MTTR-Fix</em> pode ser curto, mas o <em>MTTD</em> explode.
+  </p>
+  <div class="formula-box">Taxa de Incidentes Pós-Deploy = (Deploys que geraram incidente / Total de deploys) × 100
+
+MTTR = MTTD (tempo de diagnóstico) + MTTR-Fix (tempo de correção)</div>
+
+  <div class="page-break"></div>
+  <h2>Exemplo Prático: Squad Checkout (Quinzena de 14 dias)</h2>
+  <p>
+    A <strong>Squad Checkout</strong> (6 engenheiros, alto uso de agentes de IA) realizou <strong>20 deploys em produção</strong> em 14 dias. A feature <em>Cálculo de Frete</em> teve <strong>Lead Time Bruto de 1 dia</strong>, mas exigiu <strong>3,5 dias</strong> somados em hotfixes e ajustes de estabilização nas duas semanas seguintes. Dos 20 deploys, <strong>4 geraram incidentes</strong>, com MTTR médio de <strong>4h 30min</strong> — sendo <strong>3h 45min</strong> para diagnosticar a causa raiz (<em>MTTD</em>) e apenas <strong>45min</strong> para corrigir e subir (<em>MTTR-Fix</em>).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Métrica do Pilar P</th>
+        <th>Cálculo Aplicado</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lead Time Líquido</strong> (<em>Cálculo de Frete</em>)</td>
+        <td><code>1 dia (bruto) + 3,5 dias (hotfixes em 14d)</code></td>
+        <td><span class="num" style="color: #DC2626;">4,5 dias</span> <em>(4,5× maior que o bruto)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Taxa de Incidentes Pós-Deploy</strong></td>
+        <td><code>(4 / 20) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">20%</span></td>
+      </tr>
+      <tr>
+        <td><strong>MTTR Fatiado</strong></td>
+        <td><code>3h 45min (MTTD) + 45min (MTTR-Fix)</code></td>
+        <td><span class="num" style="color: #D97706;">83% em diagnóstico</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 640 82" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="16" font-size="9.5" font-weight="700" fill="#0F172A">Composição do MTTR Médio — Squad Checkout (Total: 4h 30min)</text>
+      <rect x="10" y="26" width="515" height="30" rx="6" fill="#DC2626"/>
+      <text x="267" y="45" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">MTTD (Diagnóstico): 3h 45min — 83,3%</text>
+      <rect x="529" y="26" width="101" height="30" rx="6" fill="#059669"/>
+      <text x="579" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Fix: 45m (16,7%)</text>
+      <text x="10" y="73" font-size="8.2" fill="#475569">Diagnóstico dominante revela baixa compreensão do comportamento do sistema em produção — ligação direta com o Pilar U.</text>
+    </svg>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Sinal de Alerta — Pilar P</div>
+    <strong>Lead Time Bruto despenca, mas o Lead Time Líquido sobe e o MTTD domina a resposta a incidentes.</strong> Esse padrão revela que o time está entregando código mais rápido do que consegue validar e estabilizar — parcelando a dívida no pós-deploy.
+  </div>
+
+  <h3>Como operacionalizar na prática em 1 quinzena</h3>
+  <ol>
+    <li><strong>Vincule hotfixes à mudança original:</strong> adote uma convenção leve (tag ou link no card/PR, ex.: <code>fixes-release:frete-v2</code>) conectando cada hotfix ou rollback à entrega de origem.</li>
+    <li><strong>Exiba os dois Lead Times lado a lado:</strong> nunca apresente <em>Lead Time Bruto</em> em reuniões executivas sem o <em>Lead Time Líquido</em> na mesma tela.</li>
+    <li><strong>Separe diagnóstico de correção nos postmortems:</strong> registre dois timestamps objetivos — <em>Incidente Reconhecido</em> e <em>Causa Raiz Identificada</em>.</li>
+  </ol>
+</section>
+
+<!-- ==================== SEÇÃO 5: PILAR U ==================== -->
+<section class="page-break">
+  <div class="pillar-banner">
+    <div class="pillar-letter-box">U</div>
+    <div>
+      <div class="pillar-banner-title">Understanding</div>
+      <div class="pillar-banner-desc">Mede se a equipe humana ainda detém o domínio intelectual da arquitetura, dos fluxos de dados e das regras de negócio.</div>
+    </div>
+  </div>
+
+  <p>
+    O pilar <strong>U (Understanding)</strong> ataca o risco mais subestimado da engenharia assistida por IA: a <strong>Dívida de Compreensão (<em>Comprehension Debt</em>)</strong>. Um sistema pode exibir 100% de cobertura de testes sintéticos e pipelines verdes, e ainda assim ser ingovernável se nenhum engenheiro humano consegue explicar <em>por que</em> ele foi projetado daquela forma, quais são seus invariantes ou o que quebra quando uma regra de negócio muda.
+  </p>
+
+  <div class="figure">
+    <img src="assets/bus-factor-zero.jpg" alt="Bus Factor Zero e Dívida de Compreensão" />
+    <div class="figure-caption"><strong>Figura 2 — Bus Factor Zero:</strong> Pipelines verdes por fora, caixa-preta opaca por dentro. Sem modelos mentais compartilhados, incidentes às 2h da manhã viram sessões de engenharia reversa sob pressão.</div>
+  </div>
+
+  <h2>Métricas e Fórmulas Oficiais</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top: 0;">1. Bus Factor Efetivo por Módulo Crítico</h3>
+      <p style="font-size: 8.6pt;">Não mede "quem tem commits no arquivo" (na era dos agentes, commits não provam domínio). Mede o <strong>número de engenheiros capazes de explicar o fluxo de dados, os trade-offs arquiteturais e alterar um módulo crítico com segurança sem depender de prompt cego</strong>.</p>
+      <p style="font-size: 8pt; color: var(--slate-500); margin-bottom: 0;"><strong>Coleta:</strong> Matriz dos 3–5 módulos críticos validada em <em>Architecture Walkthroughs</em> de 30 min (mensal ou trimestral).</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0;">2. Time to Understand (TTU)</h3>
+      <p style="font-size: 8.6pt;">Mede o custo cognitivo real de investigar o próprio sistema sob pressão de produção.</p>
+      <div class="formula-box" style="margin: 5px 0; padding: 7px 10px; font-size: 7.8pt;">TTU = Tempo médio entre reconhecimento do incidente
+      e identificação precisa da causa raiz no código</div>
+      <p style="font-size: 8pt; color: var(--slate-500); margin-bottom: 0;"><strong>Coleta:</strong> Timestamps de postmortems e canais de incidente (mensal).</p>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+  <h2>Exemplo Prático: Squad Checkout (Matriz + TTU)</h2>
+  <p>
+    No <em>Architecture Walkthrough</em> mensal dos <strong>4 módulos críticos</strong> da Squad Checkout e na consolidação dos 4 incidentes do mês (tempos até causa raiz: <code>2h</code>, <code>5h</code>, <code>4h 30min</code> e <code>3h 30min</code>), o diagnóstico foi inequívoco:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Módulo Crítico / Métrica</th>
+        <th>Status Observado</th>
+        <th>Resultado / Diagnóstico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Gateway de Pagamentos</code></td>
+        <td>3 engenheiros dominam fluxos e exceções</td>
+        <td><span class="badge badge-green">Bus Factor 3 — Saudável</span></td>
+      </tr>
+      <tr>
+        <td><code>Antifraude</code></td>
+        <td>2 engenheiros dominam regras e fallbacks</td>
+        <td><span class="badge badge-green">Bus Factor 2 — Adequado</span></td>
+      </tr>
+      <tr>
+        <td><code>Motor de Precificação</code></td>
+        <td>1 engenheiro detém o modelo mental completo</td>
+        <td><span class="badge badge-amber">Bus Factor 1 — Risco de gargalo</span></td>
+      </tr>
+      <tr>
+        <td><code>Cálculo de Frete</code> <em>(reescrito com IA)</em></td>
+        <td>0 engenheiros explicam exceções sem perguntar ao agente</td>
+        <td><span class="badge badge-red">Bus Factor 0 — Crítico</span></td>
+      </tr>
+      <tr>
+        <td><strong>Time to Understand (TTU)</strong></td>
+        <td><code>(2h + 5h + 4,5h + 3,5h) / 4</code></td>
+        <td><span class="num" style="color: #DC2626;">3h 45min</span> <em>(vs. 1h 10min no trimestre anterior)</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Artefatos Práticos para Recuperar o Domínio Intelectual</h2>
+  <p>
+    Recuperar compreensão não exige burocracia nem proibir IA. Dois artefatos leves sincronizam o modelo mental do time em menos de uma hora por mês:
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top: 0;">Roteiro: Architecture Walkthrough (30 min)</h3>
+      <p style="font-size: 8.3pt; color: var(--slate-600);">Sessão colaborativa mensal — <strong>não é prova individual</strong>; é sincronização de modelo mental sem slides, direto no quadro ou código:</p>
+      <ul style="font-size: 8.3pt; margin-bottom: 0;">
+        <li><strong>00–05 min:</strong> Fronteiras do módulo e responsabilidade de negócio.</li>
+        <li><strong>05–15 min:</strong> Fluxo ponta a ponta (entrada → regras → persistência → eventos).</li>
+        <li><strong>15–22 min:</strong> Invariantes críticos, modos de falha e casos de borda.</li>
+        <li><strong>22–30 min:</strong> Atualização coletiva do Bus Factor Efetivo na matriz do time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0;">Exemplo: Mini-ADR de 1 Página</h3>
+      <div class="code-block" style="margin: 4px 0 0 0; font-size: 7.4pt;"># ADR-014: Estratégia de Fallback no Cálculo de Frete
+Status: Aceito | Módulo: checkout/shipping
+Data: 2026-11-18
+
+## Contexto
+APIs de transportadoras falham em 2,4% das chamadas.
+
+## Decisão
+Usar tabela local versionada (TTL 24h) como fallback
+determinístico, nunca estimativa dinâmica em runtime.
+
+## Invariantes (O que NÃO pode quebrar)
+1. Nunca retornar frete R$ 0,00 em caso de timeout.
+2. Idempotência garantida por (cart_id + cep + hash).
+
+## Consequências / Trade-offs
+Exige job diário de sincronização; elimina 100% dos
+erros 502 no checkout durante pico promocional.</div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Sinal de Alerta — Pilar U</div>
+    <strong>Bus Factor Efetivo igual a <code>0</code> ou <code>1</code> em módulos centrais, ou TTU crescente sem aumento proporcional na complexidade de negócio.</strong> Quando isso ocorre, o time deixou de ser autor do sistema e virou operador de uma caixa-preta.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 6: PILAR L ==================== -->
+<section class="page-break">
+  <div class="pillar-banner">
+    <div class="pillar-letter-box">L</div>
+    <div>
+      <div class="pillar-banner-title">Loop Verification</div>
+      <div class="pillar-banner-desc">Expõe o imposto de verificação, a fadiga de code review e a frequência do Loop do Vibe Coding.</div>
+    </div>
+  </div>
+
+  <p>
+    O pilar <strong>L (Loop Verification)</strong> ilumina o que acontece <strong>entre a geração do código e a sua estabilização</strong>. Existe uma assimetria brutal na engenharia moderna: uma IA gera <strong>600 linhas em 15 segundos</strong>, enquanto um engenheiro sênior precisa de <strong>45 a 90 minutos</strong> para revisá-las com rigor real. Sem controle, a fila de revisão colapsa em <em>rubber-stamping</em> ("LGTM" no piloto automático), alimentando o <strong>Loop do Vibe Coding</strong> — sucessivas camadas de código regenerado por cima de código que ninguém entendeu.
+  </p>
+
+  <div class="figure">
+    <img src="assets/vibe-coding-loop.jpg" alt="O Loop do Vibe Coding e o Imposto de Verificação" />
+    <div class="figure-caption"><strong>Figura 3 — O Loop do Vibe Coding:</strong> A assimetria entre geração instantânea de código por agentes e capacidade cognitiva humana de revisão cria pilhas de PRs gigantes, aprovações superficiais e ciclos infinitos de retrabalho.</div>
+  </div>
+
+  <h2>Métricas e Fórmulas Oficiais</h2>
+  <div class="formula-box">1. Code Churn (14–30 dias) = (Linhas alteradas ou revertidas em até 14–30d após o merge
+                              / Total de linhas mergeadas no período) × 100
+
+2. Taxa de Correção Cega   = (PRs de correção marcados como regeneração por falta de entendimento
+   (Índice de Vibe Loop)      / Total de PRs de manutenção no período) × 100
+
+3. Razão de Fadiga de Review = Cruzamento de: Tamanho Mediano do PR (linhas)
+                                            × Tempo Médio de Review (minutos)
+                                            × Taxa de Defeitos Escapados pós-merge (%)</div>
+
+  <h2>Exemplo Prático: Squad Checkout (Janela de 30 dias)</h2>
+  <p>
+    Analisando o Git e a API do GitHub da Squad Checkout em 30 dias: <code>12.000</code> linhas adicionadas (<code>3.240</code> alteradas/revertidas em 14–30d), <code>18</code> PRs de manutenção (<code>6</code> com a tag <code>regenerated-ai</code>) e PRs cujo tamanho mediano saltou de <code>180</code> para <code>640 linhas</code>, aprovados em apenas <code>6 minutos</code> (mais de 100 linhas/minuto — humanamente impossível de auditar), resultando em <code>25%</code> de defeitos escapados.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Métrica do Pilar L</th>
+        <th>Cálculo Aplicado</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Code Churn (14–30 dias)</strong></td>
+        <td><code>(3.240 / 12.000) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">27%</span></td>
+      </tr>
+      <tr>
+        <td><strong>Taxa de Correção Cega (Vibe Loop)</strong></td>
+        <td><code>(6 / 18) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">33,3%</span> <em>(1 em cada 3 correções)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Razão de Fadiga de Review</strong></td>
+        <td><code>640 linhas</code> em <code>6 min</code> + <code>25%</code> escape</td>
+        <td><span class="badge badge-red">Fadiga Alta (Rubber-stamping)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>Exemplos Prontos para Implantar no Repositório</h2>
+
+  <div class="grid-2">
+    <div>
+      <span class="code-label">Exemplo 1 — .github/pull_request_template.md</span>
+      <div class="code-block">## Resumo Humano (obrigatório, 2–3 frases)
+- **O que mudou:** [explique sem copiar o diff]
+- **Por quê:** [regra de negócio / ADR]
+- **Maior risco em produção:** [qual invariante testar]
+
+## Sinais PULSE (sem fins punitivos — saúde do sistema)
+- [ ] PR focado (&lt; 300 linhas ou dividido em commits)
+- [ ] `regenerated-ai`: correção feita via regeneração
+      por falta de clareza do código anterior
+- [ ] Hotfix vinculado à entrega original: #___</div>
+    </div>
+    <div>
+      <span class="code-label">Exemplo 2 — Coleta leve de Churn via Git (Bash)</span>
+      <div class="code-block"># Linhas modificadas em arquivos tocados nos últimos 14d
+git log --since="14 days ago" --numstat --pretty="" \
+  | awk '{
+      add += $1; del += $2;
+      files[$3]++
+    }
+    END {
+      for (f in files) if (files[f] &gt; 1) hot++;
+      printf "Linhas +:%d -:%d | Arquivos reeditados:%d\n",
+             add, del, hot
+    }'</div>
+      <div class="callout tip" style="margin-top: 8px; padding: 8px 10px;">
+        <div class="callout-title">Dica Prática</div>
+        Exigir 2–3 frases humanas explicando o PR expõe imediatamente quando o autor não entendeu o código gerado pela IA — antes de consumir o tempo do revisor.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Sinal de Alerta — Pilar L</div>
+    <strong>PRs cada vez maiores aprovados em poucos minutos, seguidos de alto Code Churn nas semanas seguintes.</strong> O code review deixou de ser barreira de qualidade e virou carimbo burocrático. O que importa não é quantas linhas entram no repositório — é quantas sobrevivem limpas 30 dias depois.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 7: PILAR S ==================== -->
+<section class="page-break">
+  <div class="pillar-banner">
+    <div class="pillar-letter-box">S</div>
+    <div>
+      <div class="pillar-banner-title">Security &amp; Quality</div>
+      <div class="pillar-banner-desc">Avalia se a aceleração com IA amplia a superfície de ataque ou degrada a manutenibilidade estrutural do sistema.</div>
+    </div>
+  </div>
+
+  <p>
+    O pilar <strong>S (Security &amp; Quality)</strong> garante que a velocidade de geração não esteja sendo financiada por vulnerabilidades silenciosas, permissões amplas demais ou erosão arquitetural. LLMs são treinados para produzir código plausível e funcional no caminho feliz — não para respeitar automaticamente o princípio do menor privilégio, fronteiras de confiança ou abstrações existentes no seu repositório.
+  </p>
+
+  <h2>Os 4 Padrões Silenciosos que Escapam em Escala Industrial</h2>
+  <div class="svg-box" style="background: #090B11; border-color: #1E293B; padding: 12px;">
+    <svg viewBox="0 0 660 138" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1 -->
+      <rect x="8" y="10" width="154" height="118" rx="8" fill="#111625" stroke="#F87171" stroke-width="1.5"/>
+      <text x="85" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#F87171">1. Over-Privileged</text>
+      <text x="85" y="52" text-anchor="middle" font-size="8" fill="#CBD5E1">Políticas IAM "*", CORS</text>
+      <text x="85" y="65" text-anchor="middle" font-size="8" fill="#CBD5E1">aberto e escopos amplos</text>
+      <text x="85" y="78" text-anchor="middle" font-size="8" fill="#CBD5E1">para "destravar" rápido.</text>
+      <rect x="24" y="94" width="122" height="22" rx="4" fill="rgba(248,113,113,0.18)"/>
+      <text x="85" y="108" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FCA5A5">Risco: Escalação / Vazamento</text>
+
+      <!-- Box 2 -->
+      <rect x="172" y="10" width="154" height="118" rx="8" fill="#111625" stroke="#FBBF24" stroke-width="1.5"/>
+      <text x="249" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FBBF24">2. Validações Frágeis</text>
+      <text x="249" y="52" text-anchor="middle" font-size="8" fill="#CBD5E1">Caminho feliz funciona,</text>
+      <text x="249" y="65" text-anchor="middle" font-size="8" fill="#CBD5E1">mas falta sanitização e</text>
+      <text x="249" y="78" text-anchor="middle" font-size="8" fill="#CBD5E1">checagem de autorização.</text>
+      <rect x="188" y="94" width="122" height="22" rx="4" fill="rgba(251,191,36,0.16)"/>
+      <text x="249" y="108" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FDE68A">Risco: IDOR / Injection</text>
+
+      <!-- Box 3 -->
+      <rect x="336" y="10" width="154" height="118" rx="8" fill="#111625" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="413" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#818CF8">3. Deps Redundantes</text>
+      <text x="413" y="52" text-anchor="middle" font-size="8" fill="#CBD5E1">Pacotes externos novos</text>
+      <text x="413" y="65" text-anchor="middle" font-size="8" fill="#CBD5E1">para problemas já</text>
+      <text x="413" y="78" text-anchor="middle" font-size="8" fill="#CBD5E1">resolvidos no projeto.</text>
+      <rect x="352" y="94" width="122" height="22" rx="4" fill="rgba(129,140,248,0.18)"/>
+      <text x="413" y="108" text-anchor="middle" font-size="7.5" font-weight="700" fill="#C7D2FE">Risco: Supply Chain / CVEs</text>
+
+      <!-- Box 4 -->
+      <rect x="500" y="10" width="152" height="118" rx="8" fill="#111625" stroke="#22D3EE" stroke-width="1.5"/>
+      <text x="576" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#22D3EE">4. Code Clones</text>
+      <text x="576" y="52" text-anchor="middle" font-size="8" fill="#CBD5E1">Agente reimplementa</text>
+      <text x="576" y="65" text-anchor="middle" font-size="8" fill="#CBD5E1">lógica em vez de reusar</text>
+      <text x="576" y="78" text-anchor="middle" font-size="8" fill="#CBD5E1">utilitários existentes.</text>
+      <rect x="514" y="94" width="124" height="22" rx="4" fill="rgba(34,211,238,0.16)"/>
+      <text x="576" y="108" text-anchor="middle" font-size="7.5" font-weight="700" fill="#A5F3FC">Risco: 1 bug → 6 cópias</text>
+    </svg>
+  </div>
+
+  <h2>Métricas e Fórmulas Oficiais</h2>
+  <div class="formula-box">1. Densidade de Vulnerabilidades = Total de achados críticos/altos (SAST, SCA, segredos, IAM)
+                                   / Total de PRs abertos no período
+
+2. Taxa de Escape de Segurança   = (Falhas de segurança descobertas após merge ou em produção
+                                   / Total de falhas de segurança detectadas no período) × 100
+
+3. Índice de Duplicação (Clones) = % de blocos duplicados adicionados em novos PRs vs. baseline</div>
+
+  <h2>Exemplo Prático: Squad Checkout (40 PRs no mês)</h2>
+  <p>
+    Ao longo de <strong>40 PRs abertos</strong>, o CI identificou <strong>14 achados críticos/altos</strong> (6 permissões IAM amplas, 5 falhas SAST de validação de entrada, 2 CVEs críticos via SCA e 1 segredo exposto). Além disso, <strong>3 falhas escaparam</strong> (2 em revisão pós-deploy e 1 em pentest), totalizando 17 falhas detectadas. A duplicação em novos PRs saltou para <strong>9,4%</strong> frente à linha de base de <strong>3,2%</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Métrica do Pilar S</th>
+        <th>Cálculo Aplicado</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Densidade de Vulnerabilidades</strong></td>
+        <td><code>14 / 40</code></td>
+        <td><span class="num" style="color: #DC2626;">0,35 achados/PR</span> <em>(~1 falha grave a cada 3 PRs)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Taxa de Escape de Segurança</strong></td>
+        <td><code>(3 / 17) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">17,6%</span></td>
+      </tr>
+      <tr>
+        <td><strong>Índice de Duplicação (Code Clones)</strong></td>
+        <td><code>9,4%</code> vs. baseline <code>3,2%</code></td>
+        <td><span class="num" style="color: #D97706;">+6,2 p.p.</span> <em>(quase 3× a linha de base)</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Exemplo Prático: Regra Customizada no Semgrep (Bloqueio no Diff)</h3>
+  <p>
+    Em vez de depender do olho humano no code review, regras leves no Semgrep bloqueiam padrões proibidos automaticamente antes do merge:
+  </p>
+  <div class="code-block">rules:
+  - id: pulse-no-unauthenticated-checkout-route
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: "Rotas de /checkout exigem middleware requireAuth (PULSE Pilar S)."
+    patterns:
+      - pattern: router.$METHOD("/checkout/$PATH", $HANDLER)
+      - pattern-not: router.$METHOD("/checkout/$PATH", requireAuth, $HANDLER)</div>
+
+  <div class="callout warning">
+    <div class="callout-title">Sinal de Alerta — Pilar S</div>
+    <strong>Aumento de dependências redundantes, permissões amplas, falhas de validação ou crescimento contínuo de código duplicado.</strong> Acelerar entrega sem subir o sarrafo de segurança não é produtividade — é fabricar risco em escala industrial.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 8: PILAR E ==================== -->
+<section class="page-break">
+  <div class="pillar-banner">
+    <div class="pillar-letter-box">E</div>
+    <div>
+      <div class="pillar-banner-title">Engineering Harness</div>
+      <div class="pillar-banner-desc">Mede a força da infraestrutura de engenharia que barra alucinações e erros antes de consumir carga cognitiva humana.</div>
+    </div>
+  </div>
+
+  <p>
+    O pilar <strong>E (Engineering Harness)</strong> mede o fator decisivo que separa times que <em>escalam</em> com IA de times que <em>afundam</em> em entropia. Um agente de IA sem harness é um gerador rápido de entropia; um agente <strong>dentro de um harness forte</strong> vira um multiplicador real de engenharia. O harness é composto por quatro camadas: <strong>(1) Especificações claras (ADRs/RFCs)</strong>, <strong>(2) Tipagem estrita e linters arquiteturais</strong>, <strong>(3) Testes de contrato e comportamento</strong> e <strong>(4) Análise estática, SAST/SCA e evals determinísticos no CI</strong>.
+  </p>
+
+  <div class="figure">
+    <img src="assets/engineering-harness.jpg" alt="Engineering Harness filtrando falhas antes da produção" />
+    <div class="figure-caption"><strong>Figura 4 — O Engineering Harness em Ação:</strong> Código de humanos e agentes atravessa camadas automatizadas (Especificação, Segurança/Análise Estática e Testes de Contrato), barrando falhas antes que cheguem aos revisores ou à produção.</div>
+  </div>
+
+  <h2>Métricas e Fórmulas Oficiais</h2>
+  <div class="formula-box">1. Taxa de Captura Pré-Review = (Falhas barradas automaticamente pelo CI antes da revisão humana
+                                 / Total de falhas detectadas no ciclo de PR + produção) × 100
+
+2. Cobertura de Especificação = (Mudanças de média/alta complexidade precedidas por ADR, RFC ou spec
+   (Spec-First Rate)             / Total de mudanças de média/alta complexidade) × 100</div>
+
+  <h2>Exemplo Prático: Squad Checkout (O Efeito Dominó)</h2>
+  <p>
+    No mesmo ciclo mensal da Squad Checkout, foram detectadas <strong>50 falhas</strong> no total: apenas <code>18</code> barradas pelo CI antes do review, <code>24</code> descobertas por humanos no code review e <code>8</code> vazaram para produção. Das <strong>10 entregas de média/alta complexidade</strong>, somente <code>3</code> começaram com ADR, RFC ou spec clara.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Métrica do Pilar E</th>
+        <th>Cálculo Aplicado</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Taxa de Captura Pré-Review</strong></td>
+        <td><code>(18 / 50) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">36%</span> <em>(64% consomem humanos ou vazam)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Spec-First Rate</strong></td>
+        <td><code>(3 / 10) × 100</code></td>
+        <td><span class="num" style="color: #DC2626;">30%</span> <em>(70% sem especificação prévia)</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <div class="callout-title">Leitura Integrada — A Raiz do Efeito Dominó</div>
+    Como o CI só barrava <strong>36%</strong> dos problemas e <strong>70%</strong> das entregas complexas começavam sem especificação, o peso inteiro recaiu sobre os revisores humanos — causando diretamente a fadiga de review (<strong>L</strong>), o escape de segurança (<strong>S</strong>), a queda de compreensão (<strong>U</strong>) e a explosão do Lead Time Líquido (<strong>P</strong>).
+  </div>
+
+  <div class="page-break"></div>
+  <h3>Exemplo Prático: Gate de Harness em GitHub Actions</h3>
+  <p>
+    Todo comentário repetido em code review deve virar uma regra automatizada no pipeline. Abaixo, um gate mínimo que protege a atenção humana antes de acionar revisores:
+  </p>
+  <div class="code-block">name: PULSE Engineering Harness Gate
+on: [pull_request]
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 1. Tipagem estrita &amp; Linter arquitetural
+        run: npm run typecheck &amp;&amp; npm run lint:arch
+      - name: 2. Testes de contrato &amp; comportamento (sem mocks frágeis)
+        run: npm run test:contracts
+      - name: 3. Segurança (SAST/SCA) &amp; Duplicação no Diff (Pilar S)
+        run: semgrep --config .semgrep/ --error &amp;&amp; npm run check:clones-diff
+      - name: 4. Alerta de PR gigante (Pilar L — limite cognitivo)
+        run: |
+          LINES=$(git diff --shortstat origin/main...HEAD | awk '{print $4+$6}')
+          if [ "$LINES" -gt 400 ]; then echo "::warning::PR com $LINES linhas — considere dividir."; fi</div>
+
+  <div class="callout warning">
+    <div class="callout-title">Sinal de Alerta — Pilar E</div>
+    <strong>O CI apenas verifica se o projeto compila, deixando revisores humanos como única barreira de qualidade.</strong> Em um ambiente com agentes de IA, um CI fraco transforma cada engenheiro sênior em um compilador humano — caro, lento e sujeito à fadiga.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 9: ESTUDO DE CASO INTEGRADO ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 09 • Estudo de Caso Longitudinal</div>
+  <h1>A Virada da Squad Checkout em 3 Meses</h1>
+
+  <p class="lead">
+    Assim como o DORA ganha poder quando compara o mesmo time ao longo dos ciclos, o <strong>PULSE</strong> foi desenhado para <strong>leitura longitudinal</strong>. Veja como a <strong>Squad Checkout</strong> saiu do colapso silencioso no Mês 1 para velocidade real e sustentável no Mês 3 — sem abandonar o uso de IA.
+  </p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3 style="margin-top: 0; color: #DC2626;">Mês 1 — Baseline</h3>
+      <p style="font-size: 8.3pt; margin-bottom: 0;">Alto uso de IA sem harness. PRs de 640 linhas, Bus Factor Zero no módulo de frete, CI pegando só 36% dos erros e Lead Time Líquido 4,5× maior que o bruto.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0; color: #D97706;">Mês 2 — Ajuste do Harness</h3>
+      <p style="font-size: 8.3pt; margin-bottom: 0;">Adoção de mini-ADRs para entregas complexas, 1 Walkthrough mensal, gates de Semgrep/clones no CI e limite suave de tamanho de PR.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0; color: #059669;">Mês 3 — Estabilizado</h3>
+      <p style="font-size: 8.3pt; margin-bottom: 0;">CI captura 76% das falhas antes do review humano, Bus Factor mínimo sobe para 2, incidentes caem 70% e velocidade líquida mais que dobra.</p>
+    </div>
+  </div>
+
+  <h2>Painel Longitudinal Consolidado (Os 5 Pilares Juntos)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 7%;">Pilar</th>
+        <th style="width: 27%;">Indicadores MVP</th>
+        <th style="width: 15%; text-align: center;">Mês 1 (Baseline)</th>
+        <th style="width: 15%; text-align: center;">Mês 2 (Harness)</th>
+        <th style="width: 15%; text-align: center;">Mês 3 (Estável)</th>
+        <th style="width: 21%;">Tendência</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-indigo">P</span></td>
+        <td>Lead Time Líquido / Incidentes</td>
+        <td style="text-align: center;"><span class="num" style="color:#DC2626;">4,5d / 20%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#D97706;">2,8d / 12%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#059669;">1,9d / 6%</span></td>
+        <td>Melhora consistente (-58% LT)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-indigo">U</span></td>
+        <td>Bus Factor mínimo / TTU</td>
+        <td style="text-align: center;"><span class="num" style="color:#DC2626;">0 / 3h45m</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#D97706;">1 / 2h10m</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#059669;">2 / 1h05m</span></td>
+        <td>Risco crítico eliminado (-71% TTU)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-amber">L</span></td>
+        <td>Code Churn / Vibe Loop</td>
+        <td style="text-align: center;"><span class="num" style="color:#DC2626;">27% / 33%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#D97706;">18% / 20%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#059669;">11% / 9%</span></td>
+        <td>Queda forte de retrabalho</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-red">S</span></td>
+        <td>Vulns/PR / Code Clones</td>
+        <td style="text-align: center;"><span class="num" style="color:#DC2626;">0,35 / 9,4%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#D97706;">0,18 / 6,1%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#059669;">0,08 / 3,8%</span></td>
+        <td>Próximo da linha de base (3,2%)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">E</span></td>
+        <td>Captura Pré-Review / Spec-First</td>
+        <td style="text-align: center;"><span class="num" style="color:#DC2626;">36% / 30%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#D97706;">58% / 55%</span></td>
+        <td style="text-align: center;"><span class="num" style="color:#059669;">76% / 80%</span></td>
+        <td>CI protegendo o time (+40 p.p.)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Visualização da Curva de Estabilização</h2>
+  <div class="svg-box" style="background: #090B11; border-color: #1E293B; padding: 14px;">
+    <svg viewBox="0 0 650 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left Chart: Harness & Spec-First Rising -->
+      <text x="155" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#34D399">Força do Harness (Pilar E — sobe)</text>
+      <line x1="35" y1="145" x2="290" y2="145" stroke="#334155" stroke-width="1"/>
+      <line x1="35" y1="35" x2="35" y2="145" stroke="#334155" stroke-width="1"/>
+      <!-- Grid -->
+      <line x1="35" y1="90" x2="290" y2="90" stroke="#1E293B" stroke-dasharray="3,3"/>
+      <text x="28" y="40" text-anchor="end" font-size="7.5" fill="#94A3B8">100%</text>
+      <text x="28" y="93" text-anchor="end" font-size="7.5" fill="#94A3B8">50%</text>
+      <text x="28" y="147" text-anchor="end" font-size="7.5" fill="#94A3B8">0%</text>
+      <!-- Captura Pre-Review: 36 -> 58 -> 76 -->
+      <polyline points="75,105 162,81 250,61" fill="none" stroke="#34D399" stroke-width="2.8"/>
+      <circle cx="75" cy="105" r="4" fill="#34D399"/><text x="75" y="97" text-anchor="middle" font-size="8" font-weight="700" fill="#34D399">36%</text>
+      <circle cx="162" cy="81" r="4" fill="#34D399"/><text x="162" y="73" text-anchor="middle" font-size="8" font-weight="700" fill="#34D399">58%</text>
+      <circle cx="250" cy="61" r="4" fill="#34D399"/><text x="250" y="53" text-anchor="middle" font-size="8" font-weight="700" fill="#34D399">76%</text>
+      <!-- Spec-First: 30 -> 55 -> 80 -->
+      <polyline points="75,112 162,85 250,57" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <circle cx="75" cy="112" r="3.5" fill="#22D3EE"/>
+      <circle cx="162" cy="85" r="3.5" fill="#22D3EE"/>
+      <circle cx="250" cy="57" r="3.5" fill="#22D3EE"/>
+      <text x="75" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 1</text>
+      <text x="162" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 2</text>
+      <text x="250" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 3</text>
+      <text x="162" y="176" text-anchor="middle" font-size="7.5" fill="#94A3B8">Verde: Captura Pré-Review  |  Ciano: Spec-First</text>
+
+      <!-- Divider -->
+      <line x1="325" y1="15" x2="325" y2="175" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Right Chart: Rework & Incidents Dropping -->
+      <text x="495" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#F87171">Retrabalho &amp; Incidentes (P &amp; L — caem)</text>
+      <line x1="365" y1="145" x2="625" y2="145" stroke="#334155" stroke-width="1"/>
+      <line x1="365" y1="35" x2="365" y2="145" stroke="#334155" stroke-width="1"/>
+      <line x1="365" y1="90" x2="625" y2="90" stroke="#1E293B" stroke-dasharray="3,3"/>
+      <text x="358" y="40" text-anchor="end" font-size="7.5" fill="#94A3B8">40%</text>
+      <text x="358" y="93" text-anchor="end" font-size="7.5" fill="#94A3B8">20%</text>
+      <text x="358" y="147" text-anchor="end" font-size="7.5" fill="#94A3B8">0%</text>
+      <!-- Vibe Loop: 33 -> 20 -> 9 -->
+      <polyline points="405,54 495,90 585,120" fill="none" stroke="#FBBF24" stroke-width="2.6"/>
+      <circle cx="405" cy="54" r="4" fill="#FBBF24"/><text x="405" y="46" text-anchor="middle" font-size="8" font-weight="700" fill="#FBBF24">33%</text>
+      <circle cx="495" cy="90" r="4" fill="#FBBF24"/><text x="495" y="82" text-anchor="middle" font-size="8" font-weight="700" fill="#FBBF24">20%</text>
+      <circle cx="585" cy="120" r="4" fill="#FBBF24"/><text x="585" y="112" text-anchor="middle" font-size="8" font-weight="700" fill="#FBBF24">9%</text>
+      <!-- Incidentes: 20 -> 12 -> 6 -->
+      <polyline points="405,90 495,112 585,128" fill="none" stroke="#F87171" stroke-width="2.6"/>
+      <circle cx="405" cy="90" r="4" fill="#F87171"/><text x="405" y="104" text-anchor="middle" font-size="8" font-weight="700" fill="#F87171">20%</text>
+      <circle cx="495" cy="112" r="4" fill="#F87171"/><text x="495" y="126" text-anchor="middle" font-size="8" font-weight="700" fill="#F87171">12%</text>
+      <circle cx="585" cy="128" r="4" fill="#F87171"/><text x="585" y="140" text-anchor="middle" font-size="8" font-weight="700" fill="#F87171">6%</text>
+      <text x="405" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 1</text>
+      <text x="495" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 2</text>
+      <text x="585" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Mês 3</text>
+      <text x="495" y="176" text-anchor="middle" font-size="7.5" fill="#94A3B8">Âmbar: Vibe Loop  |  Coral: Taxa de Incidentes</text>
+    </svg>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">A Lição-Chave do Estudo de Caso</div>
+    A Squad Checkout <strong>não reduziu o uso de IA</strong> — ela investiu no <strong>Pilar E (Harness)</strong> e no <strong>Pilar U (Walkthroughs)</strong>. O ganho de velocidade líquida no Mês 3 (<code>1,9 dia</code>) superou qualquer ganho ilusório do Mês 1, com um time mais confiante e um sistema governável.
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 10: PROTOCOLO MVP ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 10 • Implantação Prática</div>
+  <h1>Protocolo Mínimo Viável (MVP): Comece em 1 Semana</h1>
+
+  <p class="lead">
+    Você não precisa comprar ferramentas novas nem construir um data warehouse para adotar o <strong>PULSE</strong>. O Protocolo MVP foi desenhado para levar qualquer squad do zero a uma leitura confiável dos <strong>5 pilares em 5 dias úteis</strong>, usando dados que o time já produz hoje.
+  </p>
+
+  <h2>Roteiro de Implantação (5 Dias Úteis)</h2>
+  <div class="step-row">
+    <div class="step-badge">DIA 1</div>
+    <div class="step-content">
+      <strong>Alinhe os Guardrails com o time</strong>
+      <p>Leia em conjunto a <em>Cláusula Anti-Militarização</em> antes de coletar o primeiro número. Deixe explícito que o PULSE mede a saúde do <strong>sistema de engenharia</strong>, nunca desempenho individual.</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-badge">DIA 2</div>
+    <div class="step-content">
+      <strong>Escolha 1 indicador MVP por pilar</strong>
+      <p>Comece leve selecionando um único sinal objetivo por pilar (tabela abaixo), aproveitando Git, CI/CD e seu rastreador atual de incidentes e PRs.</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-badge">DIA 3</div>
+    <div class="step-content">
+      <strong>Instrumente o mínimo no fluxo de Pull Request</strong>
+      <p>Adicione uma tag ou checkbox leve no template de PR (ex.: <code>regenerated-ai</code>) e confirme que o CI registra falhas barradas antes da revisão humana.</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-badge">DIA 4</div>
+    <div class="step-content">
+      <strong>Mapeie os 3 a 5 módulos críticos</strong>
+      <p>Liste os módulos centrais do produto e agende o primeiro <em>Architecture Walkthrough</em> de 30 minutos para registrar a linha de base do <strong>Bus Factor Efetivo</strong>.</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-badge">DIA 5</div>
+    <div class="step-content">
+      <strong>Publique o primeiro painel integrado (Baseline)</strong>
+      <p>Consolide os 5 indicadores em uma única página (Markdown no repositório, Notion ou dashboard interno). A partir daqui, acompanhe a tendência quinzenal e mensal.</p>
+    </div>
+  </div>
+
+  <h2>Tabela Resumo do MVP (1 Indicador por Pilar)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Pilar</th>
+        <th style="width: 31%;">Indicador MVP</th>
+        <th style="width: 28%;">Onde coletar hoje</th>
+        <th style="width: 17%;">Cadência</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>P — Production Lead Time</strong></td>
+        <td>Lead Time Líquido + Incidentes pós-deploy</td>
+        <td>Git + Jira / Linear</td>
+        <td>Quinzenal / Mensal</td>
+      </tr>
+      <tr>
+        <td><strong>U — Understanding</strong></td>
+        <td>Time to Understand (TTU) + 1 Walkthrough/mês</td>
+        <td>Postmortems + Reunião do time</td>
+        <td>Mensal</td>
+      </tr>
+      <tr>
+        <td><strong>L — Loop Verification</strong></td>
+        <td>Code Churn (14d) + Tamanho médio do PR</td>
+        <td>Script Git / GitHub API</td>
+        <td>Quinzenal</td>
+      </tr>
+      <tr>
+        <td><strong>S — Security &amp; Quality</strong></td>
+        <td>Achados Críticos/Altos (SAST/SCA) + Duplicação</td>
+        <td>Pipeline CI (Sonar / Semgrep)</td>
+        <td>Por PR / Mensal</td>
+      </tr>
+      <tr>
+        <td><strong>E — Engineering Harness</strong></td>
+        <td>% de falhas pegas no CI antes do review humano</td>
+        <td>Logs CI (GitHub / GitLab)</td>
+        <td>Mensal</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="callout tip" style="margin: 0;">
+      <div class="callout-title">Calibração de Janelas</div>
+      Intervalos de <strong>14–30 dias</strong> para hotfixes e <em>Code Churn</em> são pontos de partida práticos. Times com deploys diários podem usar 14 dias; ambientes regulados ou quinzenais podem calibrar para 30 dias. O essencial é manter consistência para leitura longitudinal.
+    </div>
+    <div class="callout" style="margin: 0;">
+      <div class="callout-title">Roadmap do Ecossistema</div>
+      Assim como o DORA oferece ferramentas de diagnóstico, um <strong>PULSE Quick Check / CLI aberto</strong> — para coletar sinais do Git/CI e gerar snapshots mensais em JSON para comparação automática — está no roadmap oficial do projeto.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SEÇÃO 11: GOVERNANÇA E GUARDRAILS ==================== -->
+<section class="page-break">
+  <div class="section-kicker">Seção 11 • Governança e Ética de Medição</div>
+  <h1>Guardrails e Cláusula Anti-Militarização</h1>
+
+  <div class="card-dark" style="margin-bottom: 12px;">
+    <p style="font-size: 10.2pt; font-style: italic; margin-bottom: 4px; color: #22D3EE;">
+      "Quando uma medida se torna uma meta, ela deixa de ser uma boa medida." — <strong>Lei de Goodhart</strong>
+    </p>
+    <p style="font-size: 8.7pt; margin-bottom: 0; color: #CBD5E1;">
+      Métricas de engenharia são instrumentos de diagnóstico, não chicotes de gestão. Se o PULSE for usado para vigiar indivíduos, ranquear desenvolvedores ou justificar metas artificiais, o time inevitavelmente otimizará os números em vez do software — destruindo a confiança e invalidando os dados.
+    </p>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Regra de Integridade do Framework (Cláusula Anti-Militarização)</div>
+    Se a sua organização utiliza qualquer indicador do PULSE para <strong>ranking individual, avaliação de bônus ou demissão</strong>, ou exibe o pilar <strong>P</strong> isoladamente sem <strong>U, L, S e E</strong>, <strong>você não está aplicando o PULSE Framework</strong>.
+  </div>
+
+  <h2>As 3 Regras Inegociáveis</h2>
+  <div class="grid-3">
+    <div class="card" style="border-top: 3px solid #4F46E5;">
+      <h3 style="margin-top: 0;">1. Sistema, não pessoa</h3>
+      <p style="font-size: 8.4pt; margin-bottom: 0;">Todos os indicadores pertencem ao <strong>sistema de engenharia</strong> (squad, serviço ou repositório). Nunca devem ser atribuídos a indivíduos para ranking, bônus, promoção ou demissão.</p>
+    </div>
+    <div class="card" style="border-top: 3px solid #0891B2;">
+      <h3 style="margin-top: 0; color: #0891B2;">2. Tendência &gt; Benchmark cego</h3>
+      <p style="font-size: 8.4pt; margin-bottom: 0;">Compare o time <strong>consigo mesmo</strong> trimestre a trimestre. Benchmarks externos sem contexto de domínio, regulação e maturidade geram distorções e comportamentos defensivos.</p>
+    </div>
+    <div class="card" style="border-top: 3px solid #059669;">
+      <h3 style="margin-top: 0; color: #059669;">3. Leitura integrada</h3>
+      <p style="font-size: 8.4pt; margin-bottom: 0;">Exiba sempre os <strong>5 pilares juntos</strong>. Isolar <em>Production Lead Time (P)</em> sem <em>Understanding (U)</em>, <em>Loop (L)</em>, <em>Security (S)</em> e <em>Harness (E)</em> recria a ilusão de velocidade que o PULSE combate.</p>
+    </div>
+  </div>
+
+  <h2>Uso Saudável vs. Uso Militarizado (Anti-padrões)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Cenário</th>
+        <th style="width: 38%;">Uso Saudável (PULSE)</th>
+        <th style="width: 38%;">Uso Militarizado (Anti-padrão)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Code Churn sobe</strong></td>
+        <td>O time investiga se faltou especificação ou se um módulo está opaco.</td>
+        <td>Gestão cobra quem "reescreveu mais código" no mês.</td>
+      </tr>
+      <tr>
+        <td><strong>Bus Factor Efetivo = 1</strong></td>
+        <td>O time agenda <em>Architecture Walkthroughs</em> e pareamento no módulo crítico.</td>
+        <td>O engenheiro vira gargalo punido por "não documentar".</td>
+      </tr>
+      <tr>
+        <td><strong>Correção Cega sobe</strong></td>
+        <td>O time investe em testes de contrato e refatoração guiada.</td>
+        <td>Desenvolvedores param de marcar <code>regenerated-ai</code> por medo de exposição.</td>
+      </tr>
+      <tr>
+        <td><strong>LT Bruto cai, Líquido sobe</strong></td>
+        <td>O time reforça o <em>Engineering Harness</em> antes de acelerar ainda mais.</td>
+        <td>Liderança celebra apenas o Lead Time Bruto no slide executivo.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Governança Aberta, Versionamento e Como Contribuir</h2>
+  <p>
+    O <strong>PULSE Framework</strong> é uma especificação aberta mantida como <em>Documentação Viva</em> em Git e publicada continuamente via Mintlify. Para que qualquer organização, artigo ou relatório cite exatamente qual edição está utilizando, o projeto adota <strong>Versionamento Semântico (SemVer)</strong>:
+  </p>
+
+  <div class="grid-3">
+    <div class="card" style="padding: 8px 10px;">
+      <strong style="font-size: 8.5pt; color: var(--indigo);">MAJOR (X.0.0)</strong>
+      <p style="font-size: 8pt; margin: 3px 0 0 0;">Mudanças estruturais nos pilares ou fórmulas que alteram comparabilidade direta.</p>
+    </div>
+    <div class="card" style="padding: 8px 10px;">
+      <strong style="font-size: 8.5pt; color: var(--cyan);">MINOR (0.X.0)</strong>
+      <p style="font-size: 8pt; margin: 3px 0 0 0;">Novos indicadores, guias de adoção, exemplos práticos e refinamentos retrocompatíveis.</p>
+    </div>
+    <div class="card" style="padding: 8px 10px;">
+      <strong style="font-size: 8.5pt; color: var(--emerald);">PATCH (0.0.X)</strong>
+      <p style="font-size: 8pt; margin: 3px 0 0 0;">Correções de texto, links, ajustes visuais e esclarecimentos editoriais.</p>
+    </div>
+  </div>
+
+  <div class="card-dark" style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <strong style="font-size: 9.5pt; color: #FFFFFF;">Participe da Evolução do PULSE Framework (v0.1 — RFC Pública)</strong>
+      <div style="font-size: 8.2pt; color: #94A3B8; margin-top: 3px;">
+        Documentação Viva: <span style="color: #22D3EE;">pulse-cab79c04.mintlify.site/introduction</span> &nbsp;•&nbsp;
+        Repositório: <span style="color: #A5B4FC;">github.com/lucodifier/pulse-framework</span>
+      </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 32" width="110" height="20" fill="none">
+      <defs>
+        <linearGradient id="pulse-grad-end" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#818CF8"/>
+          <stop offset="100%" stop-color="#22D3EE"/>
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="8" fill="url(#pulse-grad-end)"/>
+      <path d="M5 17h5l3-8 4 14 3-6h7" stroke="#090B11" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="22" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0.08em" fill="#F8FAFC">PULSE</text>
+    </svg>
+  </div>
+</section>
+
+</body>
+</html>

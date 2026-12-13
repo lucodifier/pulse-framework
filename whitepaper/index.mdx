@@ -1,0 +1,84 @@
+---
+title: "Whitepaper Oficial (PDF)"
+description: "Baixe a especificação completa do PULSE Framework (v0.1) em PDF — 17 páginas com fórmulas, ilustrações, artefatos práticos e estudo de caso longitudinal."
+icon: "file-pdf"
+---
+
+<Frame caption="PULSE Framework — Whitepaper Técnico e Executivo (v0.1 • 17 páginas em formato A4)">
+  <img src="/whitepaper/assets/cover-hero.jpg" alt="Capa do Whitepaper Oficial do PULSE Framework" />
+</Frame>
+
+<CardGroup cols={2}>
+  <Card
+    title="Baixar Whitepaper (PDF)"
+    icon="download"
+    href="/whitepaper/pulse-framework-whitepaper.pdf"
+  >
+    Download direto do PDF completo (**v0.1 — 17 páginas, ~5 MB**), pronto para leitura offline e compartilhamento com liderança e times de engenharia.
+  </Card>
+  <Card
+    title="Download via GitHub (Espelho)"
+    icon="github"
+    href="https://github.com/lucodifier/pulse-framework/raw/main/whitepaper/pulse-framework-whitepaper.pdf"
+  >
+    Link direto pelo repositório oficial no GitHub — ideal para baixar ou referenciar a versão exata da especificação em relatórios e apresentações.
+  </Card>
+</CardGroup>
+
+<Tip>
+  **Dica de uso:** Compartilhe o PDF antes do **Dia 1 do Protocolo MVP** para alinhar lideranças, Tech Leads e engenheiros sobre o *Sistema de Tensões* e a *Cláusula Anti-Militarização*.
+</Tip>
+
+---
+
+## O que você encontra nas 17 páginas
+
+O whitepaper reúne toda a especificação aberta do **PULSE Framework** em um documento único, ilustrado e estruturado para leitura executiva e aplicação técnica imediata:
+
+<AccordionGroup>
+  <Accordion title="1. Contexto, Manifesto e Comparativo de Mercado" icon="compass" defaultOpen>
+    - Por que métricas de volume de output colapsam quando gerar código tende a zero.
+    - Arquitetura complementar **DORA + SPACE + PULSE**.
+    - Tabela comparativa detalhada frente a **DORA**, **SPACE**, **DX Core 4 + AI Measurement**, **GitClear** e **DRIVE (Cortex)**.
+  </Accordion>
+
+  <Accordion title="2. Os 5 Modos de Falha Silenciosos na Era da IA" icon="triangle-exclamation">
+    - Diagnóstico de campo para *Bus Factor Zero*, *Loop do Vibe Coding*, *Ilusão da Velocidade*, *Segurança em Escala Industrial* e *Adoção sem Harness (Paradoxo da Especialização)*.
+    - Diagrama integrado do **Sistema de Tensões** e catálogo mestre dos **13 indicadores** do PULSE.
+  </Accordion>
+
+  <Accordion title="3. Deep Dive nos 5 Pilares (P, U, L, S, E) com Exemplos Prontos" icon="layer-group">
+    - **P — Production Lead Time:** *Lead Time Líquido (14d)*, *Taxa de Incidentes*, *MTTR Fatiado* (MTTD vs. Fix) e infográfico *A Ilusão da Velocidade*.
+    - **U — Understanding:** *Bus Factor Efetivo*, *Time to Understand (TTU)*, roteiro de **Architecture Walkthrough (30 min)** e exemplo de **Mini-ADR de 1 página**.
+    - **L — Loop Verification:** *Code Churn*, *Taxa de Correção Cega*, *Razão de Fadiga de Review*, **template de Pull Request (`regenerated-ai`)** e **script Git** para medir churn.
+    - **S — Security & Quality:** os 4 padrões silenciosos, *Densidade de Vulnerabilidades*, *Taxa de Escape*, *Code Clones* e exemplo de **regra customizada no Semgrep**.
+    - **E — Engineering Harness:** *Taxa de Captura Pré-Review*, *Spec-First Rate* e exemplo completo de **Gate de Harness em GitHub Actions**.
+  </Accordion>
+
+  <Accordion title="4. Estudo de Caso Longitudinal, Protocolo MVP e Guardrails" icon="chart-line">
+    - A virada completa da **Squad Checkout em 3 meses** (Mês 1 Baseline → Mês 2 Ajuste de Harness → Mês 3 Estabilizado) com gráficos de evolução.
+    - **Protocolo MVP de 5 dias úteis** (1 indicador por pilar) + calibração de janelas (14–30 dias).
+    - **Cláusula Anti-Militarização**, proteção contra a Lei de Goodhart, tabela *Uso Saudável vs. Militarizado* e governança aberta (SemVer).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Prévia Visual
+
+<Frame caption="Figura 1 do Whitepaper — A Ilusão da Velocidade: Lead Time Bruto vs. Lead Time Líquido na era da IA.">
+  <img src="/whitepaper/assets/ilusao-da-velocidade.jpeg" alt="Infográfico A Ilusão da Velocidade" />
+</Frame>
+
+---
+
+## Como contribuir ou regerar o PDF localmente
+
+O código-fonte do whitepaper vive no próprio repositório em `/whitepaper`, seguindo a filosofia de **Documentação Viva**:
+
+```powershell
+# No diretório raiz do repositório pulse-framework
+.\whitepaper\build-pdf.ps1
+```
+
+Edite `whitepaper/pulse-framework-whitepaper.html` e execute o script acima para gerar uma nova versão do PDF com Google Chrome ou Microsoft Edge em modo headless.

@@ -41,6 +41,12 @@
           "adoption/guardrails",
           "changelog"
         ]
+      },
+      {
+        "group": "Whitepaper",
+        "pages": [
+          "whitepaper/index"
+        ]
       }
     ]
   },
@@ -50,6 +56,10 @@
   },
   "navbar": {
     "links": [
+      {
+        "label": "Whitepaper (PDF)",
+        "href": "/whitepaper"
+      },
       {
         "label": "GitHub",
         "href": "https://github.com/lucodifier/pulse-framework"
