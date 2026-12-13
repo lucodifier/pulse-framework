@@ -80,7 +80,7 @@ pulse-framework/
 ├── adoption/
 │   ├── mvp-collection.mdx          # Protocolo MVP (implantação em 1 semana)
 │   └── guardrails.mdx              # Cláusula Anti-Militarização (Lei de Goodhart)
-├── changelog.mdx                   # Histórico de versões (v0.1)
+├── changelog.mdx                   # Histórico de versões
 ├── logo/                           # Identidade visual (light.svg e dark.svg)
 ├── favicon.svg                     # Ícone do navegador
 └── LICENSE                         # Licença do projeto
