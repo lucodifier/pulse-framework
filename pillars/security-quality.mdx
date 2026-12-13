@@ -1,0 +1,72 @@
+---
+title: "S — Security & Quality"
+description: "Avalia se a aceleração com IA amplia a superfície de ataque ou degrada a manutenibilidade estrutural do sistema."
+---
+
+## Propósito
+
+O pilar **S (Security & Quality)** garante que o ganho de velocidade não esteja sendo financiado por vulnerabilidades silenciosas, permissões amplas demais ou erosão arquitetural.
+
+Modelos de linguagem são treinados para produzir código plausível e funcional rapidamente — não para respeitar automaticamente o princípio do menor privilégio, políticas internas de segurança ou abstrações já existentes no seu repositório.
+
+---
+
+## Métricas do Pilar
+
+### 1. Densidade de Vulnerabilidades por Mudança
+
+Mede o volume de riscos de segurança introduzidos proporcionalmente ao ritmo de mudanças do time.
+
+**Fórmula:**
+```text
+Densidade de Vulnerabilidades = Total de achados críticos e altos (SAST, SCA, segredos expostos, permissões excessivas)
+                                / Total de PRs abertos no período
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Semgrep, SonarQube, Trivy, Snyk, GitHub Advanced Security |
+| **Cadência sugerida** | Por PR, consolidado quinzenalmente |
+| **O que revela** | Se a adoção de IA está elevando a taxa de introdução de falhas de segurança por mudança. |
+
+### 2. Taxa de Escape de Segurança
+
+Mede quantas falhas de segurança conseguiram atravessar o CI e o code review, chegando à branch principal ou à produção.
+
+**Fórmula:**
+```text
+Taxa de Escape de Segurança = (Falhas de segurança descobertas após o merge ou em produção
+                               / Total de falhas de segurança detectadas) × 100
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Pentests, bug bounty, revisões pós-deploy, alertas de runtime |
+| **Cadência sugerida** | Mensal ou trimestral |
+| **O que revela** | Pontos cegos reais nas barreiras automatizadas e na revisão humana. |
+
+### 3. Índice de Duplicação de Código (*Code Clones*)
+
+Mede o percentual de blocos de código duplicados adicionados em novos PRs em comparação com a linha de base do repositório.
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | SonarQube, Semgrep ou analisadores de duplicação no CI |
+| **Cadência sugerida** | Por PR, acompanhado mensalmente |
+| **O que revela** | Tendência de agentes reimplementarem utilitários e regras de negócio já existentes em vez de reutilizar abstrações do projeto. |
+
+---
+
+## Sinal de Alerta
+
+<Warning>
+  **Aumento de dependências redundantes, permissões amplas (*over-privileged*), falhas de validação ou crescimento contínuo de código duplicado.**
+
+  Cada duplicação multiplica o custo de correção futura: quando uma vulnerabilidade ou regra de negócio muda, o time precisa caçar dezenas de cópias quase idênticas espalhadas pelo sistema.
+</Warning>
+
+---
+
+## Próximo pilar
+
+Segurança e qualidade em escala não dependem de heroísmo na revisão manual — dependem de barreiras automatizadas. Continue para [E — Engineering Harness](/pillars/engineering-harness).

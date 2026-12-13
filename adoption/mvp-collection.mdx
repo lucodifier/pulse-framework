@@ -1,0 +1,54 @@
+---
+title: "Protocolo Mínimo Viável (MVP)"
+description: "Como implantar o PULSE Framework em 1 semana sem burocracia, começando com 1 indicador por pilar."
+---
+
+Você não precisa comprar ferramentas novas nem montar um data warehouse para adotar o **PULSE**. O objetivo deste protocolo MVP é sair do zero para uma leitura confiável dos **5 pilares em 5 dias úteis**, usando dados que o seu time já gera hoje.
+
+---
+
+## Implantação em 1 Semana
+
+<Steps>
+  <Step title="Dia 1 — Alinhe os Guardrails com o time">
+    Antes de coletar o primeiro número, leia em conjunto a [Cláusula Anti-Militarização](/adoption/guardrails). Deixe explícito que o PULSE mede a saúde do **sistema de engenharia**, nunca desempenho individual.
+  </Step>
+
+  <Step title="Dia 2 — Escolha 1 indicador MVP por pilar">
+    Comece leve. Use a tabela abaixo para selecionar um único sinal objetivo por pilar, aproveitando Git, CI/CD e seu rastreador de incidentes/PRs atual.
+  </Step>
+
+  <Step title="Dia 3 — Instrumente o mínimo no fluxo de PR">
+    Adicione uma única tag ou checkbox leve no template de Pull Request (ex.: `regenerated-ai` para correções por falta de entendimento) e confirme que o CI registra falhas antes do review humano.
+  </Step>
+
+  <Step title="Dia 4 — Mapeie os 3 a 5 módulos críticos">
+    Liste os módulos centrais do produto e agende o primeiro *Architecture Walkthrough* de 30 minutos para registrar a linha de base do **Bus Factor Efetivo**.
+  </Step>
+
+  <Step title="Dia 5 — Gere o primeiro painel integrado (Baseline)">
+    Consolide os 5 indicadores em uma única página ou tabela (Notion, Markdown no repositório ou dashboard simples). Essa é a sua **linha de base** — a partir daqui, o foco é acompanhar a tendência quinzenal e mensal.
+  </Step>
+</Steps>
+
+---
+
+## Tabela Resumo do MVP (1 Indicador por Pilar)
+
+| Pilar | Indicador MVP | Onde coletar hoje | Cadência |
+| :--- | :--- | :--- | :--- |
+| **[P — Production Lead Time](/pillars/production-lead-time)** | Lead Time Líquido + Incidentes pós-deploy | Git + Jira/Linear | Quinzenal / Mensal |
+| **[U — Understanding](/pillars/understanding)** | Time to Understand (TTU) + 1 Walkthrough/mês | Postmortems + Reunião do time | Mensal |
+| **[L — Loop Verification](/pillars/loop-verification)** | Code Churn (14 dias) + Tamanho médio do PR | Script simples no Git / GitHub API | Quinzenal |
+| **[S — Security & Quality](/pillars/security-quality)** | Achados Críticos/Altos (SAST/SCA) + Duplicação | Pipeline de CI (Sonar/Semgrep) | Por PR / Mensal |
+| **[E — Engineering Harness](/pillars/engineering-harness)** | % de falhas pegas no CI antes do review humano | Logs do CI (GitHub Actions / GitLab CI) | Mensal |
+
+<Tip>
+  **Calibre as janelas ao seu contexto:** intervalos como **14–30 dias** para hotfixes e *Code Churn* são pontos de partida práticos. Times com ciclos de release diários podem usar 14 dias; times com ciclos quinzenais ou regulados podem calibrar para 30 dias. O mais importante é manter a consistência para comparar a evolução do próprio time.
+</Tip>
+
+---
+
+## Próximo passo
+
+Antes de publicar seu primeiro relatório interno, revise as regras inegociáveis em [Guardrails e Cláusula Anti-Militarização](/adoption/guardrails).

@@ -1,0 +1,58 @@
+---
+title: "Os 5 Problemas que o PULSE Resolve"
+description: "Os modos de falha reais de times de engenharia que adotam IA sem visibilidade de compreensão, verificação e governança."
+---
+
+A adoção acelerada de LLMs e agentes de código não quebra times de engenharia da noite para o dia — ela introduz **modos de falha silenciosos** que métricas tradicionais só detectam meses depois, quando a arquitetura já se tornou opaca e frágil.
+
+O **PULSE** foi desenhado diretamente a partir desses cinco problemas reais do dia a dia de engenharia.
+
+<AccordionGroup>
+  <Accordion title="1. Bus Factor Zero (Dívida de Compreensão / Comprehension Debt)" icon="user-slash" defaultOpen>
+    **O sintoma:** O código entra em produção, o pipeline fica verde e os testes básicos passam — mas **nenhum humano do time entende de fato a arquitetura, os invariantes ou os trade-offs** daquela implementação.
+
+    **No dia a dia:** Tudo parece estável até o primeiro incidente crítico às 2h da manhã ou a primeira mudança regulatória complexa. Sob pressão, o time precisa fazer **engenharia reversa do próprio sistema** que colocou em produção semanas antes.
+
+    **Onde o PULSE atua:** [U — Understanding](/pillars/understanding) (*Bus Factor Efetivo* e *Time to Understand*).
+  </Accordion>
+
+  <Accordion title="2. O Loop do Vibe Coding (Retrabalho por Opacidade)" icon="arrows-spin">
+    **O sintoma:** Ao precisar ajustar uma regra de negócio ou corrigir um bug, o desenvolvedor não compreende com segurança o código anterior. Com medo de quebrar efeitos colaterais invisíveis, recorre novamente a prompts de IA para gerar mais código por cima.
+
+    **No dia a dia:** Cada volta do loop adiciona camadas de adaptação, condições defensivas e código morto. A complexidade e a opacidade crescem exponencialmente, transformando alterações simples em ciclos imprevisíveis de tentativa e erro.
+
+    **Onde o PULSE atua:** [L — Loop Verification](/pillars/loop-verification) (*Code Churn de Curto Prazo* e *Taxa de Correção Cega*).
+  </Accordion>
+
+  <Accordion title="3. A Ilusão da Velocidade (e o Imposto de Verificação)" icon="gauge-high">
+    **O sintoma:** O tempo de escrita de código cai de dias para minutos, mas o ganho evapora imediatamente nas etapas seguintes: PRs gigantes, filas de revisão congestionadas, fadiga de review (*rubber-stamping* / "LGTM" sem leitura profunda) e semanas de hotfixes pós-deploy.
+
+    **No dia a dia:** O gráfico de *Lead Time Bruto* parece extraordinário, enquanto o time vive apagando incêndios em produção e revisando diffs de milhares de linhas que ninguém consegue auditar cognitivamente.
+
+    **Onde o PULSE atua:** [P — Production Lead Time](/pillars/production-lead-time) (*Lead Time Líquido*) e [L — Loop Verification](/pillars/loop-verification) (*Razão de Fadiga de Review*).
+  </Accordion>
+
+  <Accordion title="4. Segurança e Qualidade em Escala Industrial" icon="shield-exclamation">
+    **O sintoma:** Agentes de IA são otimizados para produzir código que "funciona" rápido no caminho feliz — mas frequentemente introduzem permissões excessivas (*over-privileged*), validações frágeis, dependências redundantes e duplicação de lógica (*code clones*).
+
+    **No dia a dia:** Sem barreiras automatizadas rigorosas, a superfície de ataque cresce proporcionalmente ao volume de código gerado, e a mesma vulnerabilidade ou regra de negócio é replicada em dezenas de arquivos.
+
+    **Onde o PULSE atua:** [S — Security & Quality](/pillars/security-quality) (*Densidade de Vulnerabilidades*, *Taxa de Escape de Segurança* e *Code Clones*).
+  </Accordion>
+
+  <Accordion title="5. Adoção de IA sem Harness (e o Paradoxo da Especialização)" icon="triangle-exclamation">
+    **O sintoma:** Organizações cobram metas de adoção de ferramentas de IA sem investir no **Engineering Harness** — especificações claras, testes de comportamento/contrato, tipagem estrita, análise estática e observabilidade.
+
+    **No dia a dia:** Acelerar a geração de código sem um harness forte apenas **acelera a entropia**. Além disso, surge o *Paradoxo da Especialização*: engenheiros seniores ficam presos revisando código gerado por máquina, enquanto engenheiros juniores perdem a oportunidade de construir modelos mentais sólidos, formando times cada vez mais dependentes.
+
+    **Onde o PULSE atua:** [E — Engineering Harness](/pillars/engineering-harness) (*Taxa de Captura Pré-Review* e *Spec-First Rate*).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## O padrão por trás dos 5 problemas
+
+Todos esses sintomas compartilham a mesma causa raiz: **a produção de código descolou da capacidade humana de verificar e compreender o sistema**.
+
+Os cinco pilares do PULSE transformam esses riscos difusos em sinais objetivos que o time pode acompanhar quinzenalmente ou mensalmente. Comece explorando o primeiro pilar: [P — Production Lead Time](/pillars/production-lead-time).

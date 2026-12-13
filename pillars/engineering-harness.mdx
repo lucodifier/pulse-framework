@@ -1,0 +1,62 @@
+---
+title: "E — Engineering Harness"
+description: "Mede a força da infraestrutura de engenharia que barra alucinações e erros antes de consumir carga cognitiva humana."
+---
+
+## Propósito
+
+O pilar **E (Engineering Harness)** mede o que separa times que *escalam* com IA de times que *afundam* em entropia: a qualidade do **harness** — o conjunto de especificações, tipagem estrita, linters, testes de contrato/comportamento, evals e automações de CI que validam o código **antes** que um humano precise lê-lo.
+
+Sem um harness sólido, todo o peso da verificação recai sobre revisores humanos, criando gargalos, fadiga e dependência crescente.
+
+---
+
+## Métricas do Pilar
+
+### 1. Taxa de Captura Pré-Review
+
+Mede qual proporção dos problemas é barrada automaticamente pelo pipeline antes de chegar à fila de code review humano.
+
+**Fórmula:**
+```text
+Taxa de Captura Pré-Review = (Falhas barradas automaticamente pelo CI antes da revisão humana
+                              / Total de falhas detectadas no ciclo de PR + produção) × 100
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Logs de CI/CD (linters, type checkers, testes de contrato/comportamento, evals) cruzados com comentários de review e bugs pós-merge |
+| **Cadência sugerida** | Quinzenal ou mensal |
+| **O que revela** | O quanto a sua infraestrutura protege a atenção humana de erros mecânicos, regressões e alucinações óbvias. |
+
+### 2. Cobertura de Especificação (*Spec-First Rate*)
+
+Mede se mudanças relevantes começam com clareza de intenção e critérios de aceite — o insumo mais crítico tanto para humanos quanto para agentes de IA.
+
+**Fórmula:**
+```text
+Spec-First Rate = (Mudanças de média/alta complexidade precedidas por ADR, RFC ou spec clara
+                   / Total de mudanças de média/alta complexidade) × 100
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Repositório de ADRs/docs ou campo obrigatório em épicos e cards de engenharia |
+| **Cadência sugerida** | Mensal |
+| **O que revela** | Se o time está guiando a IA com especificações explícitas ou delegando decisões arquiteturais implícitas ao prompt. |
+
+---
+
+## Sinal de Alerta
+
+<Warning>
+  **O CI apenas verifica se o projeto compila, deixando revisores humanos como única barreira de qualidade.**
+
+  Em um ambiente com geração acelerada de código, um CI fraco transforma cada engenheiro sênior em um compilador humano — caro, lento e sujeito à fadiga.
+</Warning>
+
+---
+
+## Próximo passo
+
+Agora que você conhece os 5 pilares do PULSE, veja como implantar tudo isso em [1 semana sem burocracia com o Protocolo MVP](/adoption/mvp-collection).

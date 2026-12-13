@@ -1,0 +1,63 @@
+---
+title: "U — Understanding"
+description: "Mede se a equipe humana ainda detém o domínio intelectual da arquitetura, dos fluxos de dados e das regras de negócio."
+---
+
+## Propósito
+
+O pilar **U (Understanding)** ataca o risco mais subestimado da engenharia assistida por IA: a **Dívida de Compreensão (*Comprehension Debt*)**.
+
+Um sistema pode ter 100% de cobertura de testes sintéticos e ainda assim ser ingovernável se nenhum engenheiro humano consegue explicar *por que* ele foi desenhado daquela forma, quais são seus invariantes ou o que quebra quando uma regra de negócio muda.
+
+---
+
+## Métricas do Pilar
+
+### 1. Bus Factor Efetivo por Módulo Crítico
+
+Não mede apenas "quem tem commits no arquivo", mas quem realmente compreende o módulo sem depender de tentativa e erro via IA.
+
+**Definição:**
+> Número de engenheiros capazes de explicar o fluxo de dados, os trade-offs arquiteturais e alterar um módulo crítico com segurança **sem depender de prompt cego**.
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Matriz de domínio trimestral ou mensal validada em *Architecture Walkthroughs* (sessões objetivas de 30 minutos). |
+| **Cadência sugerida** | Mensal ou trimestral |
+| **O que revela** | Onde existe *Bus Factor Zero* escondido sob commits frequentes gerados por IA. |
+
+<Tip>
+  Um *Architecture Walkthrough* não é uma prova individual. É uma sessão colaborativa de 30 minutos em que o time percorre um módulo crítico no quadro ou no código para garantir que o modelo mental continua compartilhado.
+</Tip>
+
+### 2. Time to Understand (TTU)
+
+Mede o custo cognitivo real de investigar o próprio sistema sob pressão.
+
+**Fórmula:**
+```text
+TTU = Tempo médio entre o reconhecimento de um incidente ou bug de produção
+      e a identificação precisa da causa raiz no código
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Timestamps de postmortems, canais de incidente e logs de triagem |
+| **Cadência sugerida** | Mensal |
+| **O que revela** | O grau de opacidade prática da base de código — quanto maior o TTU sem aumento equivalente de complexidade de negócio, maior a dívida de compreensão. |
+
+---
+
+## Sinal de Alerta
+
+<Warning>
+  **Bus Factor Efetivo igual a `0` ou `1` em módulos centrais, ou TTU crescente sem aumento proporcional de regras de negócio.**
+
+  Quando isso acontece, o time deixou de ser autor do sistema e passou a ser operador de uma caixa-preta. Qualquer incidente crítico ou mudança estrutural tende a virar uma sessão de engenharia reversa de alto risco.
+</Warning>
+
+---
+
+## Próximo pilar
+
+Quando o entendimento cai, o retrabalho por opacidade dispara. Continue para [L — Loop Verification](/pillars/loop-verification).

@@ -1,0 +1,91 @@
+---
+title: "Introdução ao PULSE Framework"
+description: "Padrão aberto de medição de engenharia de software para times na era da IA (v0.1)."
+---
+
+<Note>
+  *"[DORA](https://dora.dev/guides/dora-metrics/) mede se você entrega rápido e com estabilidade. SPACE mede se o time está saudável. O **PULSE** mede se humanos ainda compreendem, governam e protegem o software que a IA ajuda a construir."*
+</Note>
+
+## Por que o PULSE existe
+
+Quando o custo de gerar código cai para quase zero, **métricas de volume de output deixam de medir produtividade**. Linhas de código escritas, número de commits, pull requests abertos ou percentual de código gerado por IA passam a medir apenas a **velocidade de geração de dívida técnica**.
+
+Na era da IA assistida e de agentes autônomos, o gargalo da engenharia de software mudou de lugar:
+
+- **Antes:** o gargalo era *escrever* código.
+- **Agora:** o gargalo é *especificar*, *validar*, *revisar* e *manter a compreensão do sistema* viva na cabeça das pessoas que respondem por ele em produção.
+- **Inversão do peso do [DORA](https://dora.dev/guides/dora-metrics/):** métricas de velocidade (*Deployment Frequency* e *Lead Time*) ficaram fáceis de inflar artificialmente; já estabilidade (*Change Failure Rate* e *MTTR*) ganhou importância crítica.
+
+O **PULSE Framework (v0.1)** é um padrão aberto criado para dar visibilidade a esse novo gargalo — sem burocracia, sem vigilância individual e totalmente complementar aos frameworks consolidados de engenharia.
+
+---
+
+## Como o PULSE se posiciona no mercado
+
+O PULSE não substitui [DORA](https://dora.dev/guides/dora-metrics/) ou SPACE; ele adiciona a camada de **compreensão, verificação e governança** que faltava para sistemas construídos com alto uso de IA.
+
+| Framework / Ferramenta | O que mede hoje | Onde falha na era da IA |
+| :--- | :--- | :--- |
+| **[DORA](https://dora.dev/guides/dora-metrics/)** | 5 métricas de entrega (*Lead Time*, *Deployment Frequency*, *Failed Deployment Recovery Time*, *Change Fail Rate*, *Deployment Rework Rate*). | Não separa trabalho humano de código gerado por IA, não mede custo e pode ser inflado por pequenos PRs gerados em massa. |
+| **SPACE** | 5 dimensões (Satisfação, Performance, Atividade, Comunicação, Eficiência). | Conceitual e amplo; não traz métricas operacionais prontas para auditar trabalho de agentes ou *vibe coding*. |
+| **DX Core 4 + AI Measurement** | Unifica [DORA](https://dora.dev/guides/dora-metrics/), SPACE e DevEx, somando Utilização, Impacto e Custo (ROI) de IA. | Foca em ROI e licenças, mas olha pouco para a perda de domínio técnico do time sobre o sistema. |
+| **GitClear (Diff Delta / Churn)** | Duplicação de código (clones), queda em refatoração (*moved lines*), *code churn* de curto prazo e atribuição por modelo de IA. | Mede os *sintomas* no repositório, mas não se o time ainda consegue raciocinar sobre a arquitetura ou operar o sistema sem a IA. |
+| **DRIVE (Cortex)** | Governança organizacional (*Delivery, Reliability, Initiatives, Vigilance, Efficiency*). | Foca no nível executivo/organizacional, não no loop humano-agente dentro da squad. |
+
+---
+
+## Os 5 Pilares do PULSE
+
+O PULSE funciona como um **sistema de tensões**. Nenhuma dimensão deve ser avaliada isoladamente: um ganho em **P** (velocidade) acompanhado de queda em **U** (compreensão) ou **S** (segurança) indica geração de dívida, não produtividade (veja a [Cláusula Anti-Militarização](/adoption/guardrails)).
+
+<CardGroup cols={2}>
+  <Card
+    title="P — Production Lead Time"
+    icon="gauge-high"
+    href="/pillars/production-lead-time"
+  >
+    Corrige a ilusão da velocidade bruta incluindo o custo real de estabilização, hotfixes e diagnóstico pós-deploy.
+  </Card>
+  <Card
+    title="U — Understanding"
+    icon="brain"
+    href="/pillars/understanding"
+  >
+    Mede se a equipe ainda detém o domínio intelectual da arquitetura, dos fluxos de dados e das regras de negócio.
+  </Card>
+  <Card
+    title="L — Loop Verification"
+    icon="arrows-spin"
+    href="/pillars/loop-verification"
+  >
+    Expõe o imposto de verificação, a fadiga de code review e a frequência do Loop do Vibe Coding.
+  </Card>
+  <Card
+    title="S — Security & Quality"
+    icon="shield-halved"
+    href="/pillars/security-quality"
+  >
+    Avalia se a aceleração amplia a superfície de ataque, permissões excessivas ou duplicação estrutural de código.
+  </Card>
+  <Card
+    title="E — Engineering Harness"
+    icon="gears"
+    href="/pillars/engineering-harness"
+  >
+    Mede a força da infraestrutura de especificação, testes e CI que barra alucinações antes de consumir atenção humana.
+  </Card>
+  <Card
+    title="Começar em 1 Semana"
+    icon="rocket"
+    href="/adoption/mvp-collection"
+  >
+    Protocolo mínimo viável com 1 indicador por pilar para começar a medir sem burocracia.
+  </Card>
+</CardGroup>
+
+---
+
+## Próximo passo
+
+Antes de instrumentar qualquer métrica, entenda exatamente [os 5 problemas reais que o PULSE resolve](/problems).

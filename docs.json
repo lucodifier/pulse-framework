@@ -1,0 +1,76 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "PULSE Framework",
+  "appearance": {
+    "default": "dark"
+  },
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
+  },
+  "background": {
+    "dark": "#090B11",
+    "light": "#FAFAFC"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Visão Geral",
+        "pages": [
+          "introduction",
+          "problems"
+        ]
+      },
+      {
+        "group": "Os 5 Pilares",
+        "pages": [
+          "pillars/production-lead-time",
+          "pillars/understanding",
+          "pillars/loop-verification",
+          "pillars/security-quality",
+          "pillars/engineering-harness"
+        ]
+      },
+      {
+        "group": "Adoção e Governança",
+        "pages": [
+          "adoption/mvp-collection",
+          "adoption/guardrails",
+          "changelog"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/lucodifier/pulse-framework"
+      }
+    ]
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/lucodifier/pulse-framework"
+    }
+  }
+}

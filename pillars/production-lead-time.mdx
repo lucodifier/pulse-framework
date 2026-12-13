@@ -1,0 +1,63 @@
+---
+title: "P — Production Lead Time"
+description: "Corrige a distorção da velocidade bruta incluindo o custo real de estabilização, hotfixes e diagnóstico pós-deploy."
+---
+
+## Propósito
+
+O pilar **P (Production Lead Time)** é a ponte direta entre o PULSE e o **[DORA](https://dora.dev/guides/dora-metrics/)**. Em times com alto uso de IA, o tempo entre abrir uma branch e fazer o deploy despenca — mas boa parte desse ganho é ilusória quando o sistema exige rodadas sucessivas de hotfixes e rollbacks logo após chegar à produção.
+
+Este pilar mede a **velocidade líquida real** de entrega estável, separando o que é progresso genuíno do que é retrabalho mascarado de deploy rápido.
+
+---
+
+## Métricas do Pilar
+
+### 1. Lead Time Líquido (*Net Lead Time*)
+
+Mede o tempo real até que uma mudança esteja de fato estável em produção, incorporando o custo de correções imediatas.
+
+**Fórmula:**
+```text
+Lead Time Líquido = Lead Time Bruto (spec/commit até produção)
+                  + Tempo total gasto em hotfixes ou rollbacks daquela mudança nos 14 dias seguintes
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Git, pipelines de CI/CD, Jira / Linear |
+| **Cadência sugerida** | Quinzenal ou mensal |
+| **O que revela** | Se a aceleração na geração de código está de fato encurtando o ciclo de entrega ou apenas empurrando o custo para o pós-deploy. |
+
+### 2. Taxa de Incidentes Pós-Deploy e MTTR Fatiado
+
+Além de medir com que frequência deploys causam incidentes, o PULSE fatia o **MTTR** (Mean Time to Recovery) em duas partes distintas: o tempo para **entender o que quebrou** (*MTTD*) e o tempo para **aplicar a correção** (*MTTR-Fix*).
+
+**Fórmula:**
+```text
+Taxa de Incidentes Pós-Deploy = (Deploys que geraram incidente / Total de deploys) × 100
+
+MTTR = MTTD (tempo de diagnóstico) + MTTR-Fix (tempo de correção)
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | PagerDuty, Opsgenie, Jira Service Management, postmortems |
+| **Cadência sugerida** | Mensal (ou por incidente severo) |
+| **O que revela** | Quando o código é opaco, o *MTTR-Fix* pode até ser curto, mas o *MTTD* explode porque o time não entende o comportamento do sistema. |
+
+---
+
+## Sinal de Alerta
+
+<Warning>
+  **Lead Time Bruto despenca, mas o Lead Time Líquido sobe e o MTTD domina a resposta a incidentes.**
+
+  Esse padrão indica que o time está entregando código mais rápido do que consegue validar e estabilizar em produção — um sintoma clássico de *Ilusão da Velocidade* combinada com perda de compreensão do sistema.
+</Warning>
+
+---
+
+## Próximo pilar
+
+Velocidade sem domínio intelectual vira fragilidade operacional. Continue para [U — Understanding](/pillars/understanding).

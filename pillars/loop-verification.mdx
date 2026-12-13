@@ -1,0 +1,76 @@
+---
+title: "L — Loop Verification"
+description: "Expõe o imposto de verificação, a fadiga de code review e a frequência do Loop do Vibe Coding."
+---
+
+## Propósito
+
+O pilar **L (Loop Verification)** mede o que acontece **entre a geração do código e a sua estabilização**: o custo real de revisar, corrigir e reescrever código gerado rapidamente.
+
+Ele torna visível o **Loop do Vibe Coding** — o ciclo em que um desenvolvedor, sem entender completamente o código anterior, pede para a IA gerar novas camadas por cima até "parecer funcionar", inflando PRs e esgotando a capacidade de revisão humana.
+
+---
+
+## Métricas do Pilar
+
+### 1. Code Churn de Curto Prazo (14–30 dias)
+
+Mede quanto código recém-mergeado precisa ser alterado ou revertido poucas semanas depois.
+
+**Fórmula:**
+```text
+Code Churn = (Linhas alteradas ou revertidas em até 14–30 dias após o merge
+              / Total de linhas mergeadas no período) × 100
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | `git log` e scripts leves de análise de diff |
+| **Cadência sugerida** | Quinzenal ou mensal |
+| **O que revela** | Retrabalho imediato causado por especificações vagas, alucinações ou soluções frágeis que passaram pela revisão. |
+
+### 2. Taxa de Correção Cega (*Índice de Vibe Loop*)
+
+Mede com que frequência o time precisa regenerar código por falta de entendimento do que já está no repositório.
+
+**Fórmula:**
+```text
+Taxa de Correção Cega = (PRs de correção/ajuste marcados como regeneração por falta de entendimento
+                         / Total de PRs de manutenção) × 100
+```
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | Tag simples no template de PR (ex.: `regenerated-ai`) ou checkbox leve no fechamento de bugs |
+| **Cadência sugerida** | Por PR, consolidado mensalmente |
+| **O que revela** | Onde a base de código já está opaca o suficiente para forçar o time a "re-promptar" em vez de corrigir cirurgicamente. |
+
+### 3. Razão de Fadiga de Review
+
+Cruza três sinais simples da plataforma de código para identificar *rubber-stamping* ("LGTM" sem leitura profunda):
+
+- **Tamanho Mediano do PR** (linhas alteradas)
+- **Tempo Médio de Review** (minutos entre abertura/atribuição e aprovação)
+- **Taxa de Defeitos Escapados** (bugs encontrados após o merge)
+
+| Aspecto | Detalhe |
+| :--- | :--- |
+| **Fontes de dados** | API do GitHub, GitLab ou Bitbucket |
+| **Cadência sugerida** | Quinzenal |
+| **O que revela** | Quando o volume de código gerado ultrapassa o limite cognitivo dos revisores humanos. |
+
+---
+
+## Sinal de Alerta
+
+<Warning>
+  **PRs cada vez maiores aprovados em poucos minutos, seguidos de alto Code Churn nas semanas seguintes.**
+
+  Esse é o retrato exato da fadiga de review: o código entra rápido porque ninguém tem largura de banda mental para auditá-lo de verdade, e a conta chega duas semanas depois em forma de retrabalho e incidentes.
+</Warning>
+
+---
+
+## Próximo pilar
+
+Quando a revisão humana satura, vulnerabilidades e duplicação passam direto. Continue para [S — Security & Quality](/pillars/security-quality).

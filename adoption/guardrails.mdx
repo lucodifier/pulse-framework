@@ -1,0 +1,47 @@
+---
+title: "Guardrails e Cláusula Anti-Militarização"
+description: "Regras inegociáveis para proteger o PULSE contra a Lei de Goodhart e impedir o uso punitivo das métricas."
+---
+
+> *"Quando uma medida se torna uma meta, ela deixa de ser uma boa medida."* — **Lei de Goodhart**
+
+Métricas de engenharia são instrumentos de diagnóstico, não chicotes de gestão. Se o **PULSE** for usado para vigiar indivíduos, ranquear desenvolvedores ou justificar metas artificiais, o time inevitavelmente vai otimizar os números em vez do software — destruindo a confiança e invalidando os dados.
+
+Por isso, a adoção oficial do PULSE exige o cumprimento integral da **Cláusula Anti-Militarização**.
+
+<Warning>
+  **Regra de integridade do framework:** Se a sua organização utiliza qualquer indicador do PULSE para ranking individual, avaliação de bônus ou demissão, ou exibe o pilar **P** isoladamente sem **U, L, S e E**, **você não está aplicando o PULSE Framework**.
+</Warning>
+
+---
+
+## As 3 Regras Inegociáveis
+
+<CardGroup cols={3}>
+  <Card title="1. Sistema, não pessoa" icon="users-gear">
+    Todos os indicadores do PULSE pertencem ao **sistema de engenharia** (squad, serviço ou repositório). Nunca devem ser atribuídos a indivíduos para ranking, bônus, promoção ou demissão.
+  </Card>
+  <Card title="2. Tendência > Benchmark cego" icon="chart-line">
+    Compare o time **consigo mesmo** trimestre a trimestre. Benchmarks externos sem contexto de domínio, regulação e maturidade geram distorções e comportamentos defensivos.
+  </Card>
+  <Card title="3. Leitura integrada" icon="layer-group">
+    Exiba sempre os **5 pilares juntos**. Isolar *Production Lead Time (P)* sem *Understanding (U)*, *Loop Verification (L)*, *Security (S)* e *Harness (E)* recria exatamente a ilusão de velocidade que o PULSE combate.
+  </Card>
+</CardGroup>
+
+---
+
+## Como reconhecer o uso saudável vs. militarizado
+
+| Cenário | Uso Saudável (PULSE) | Uso Militarizado (Anti-padrão) |
+| :--- | :--- | :--- |
+| **Code Churn sobe** | O time investiga se faltou especificação ou se um módulo está opaco. | Gestão cobra quem "reescreveu mais código" no mês. |
+| **Bus Factor Efetivo = 1** | O time agenda *Architecture Walkthroughs* e pareamento no módulo crítico. | O engenheiro vira gargalo punido por "não documentar". |
+| **Taxa de Correção Cega sobe** | O time investe em testes de contrato e refatoração guiada. | Desenvolvedores param de marcar a tag `regenerated-ai` por medo de exposição. |
+| **Lead Time Bruto cai, Líquido sobe** | O time reforça o *Engineering Harness* antes de acelerar ainda mais. | Liderança celebra apenas o Lead Time Bruto no slide executivo. |
+
+---
+
+## Governança Aberta
+
+O PULSE é um padrão vivo. Acompanhe a evolução das versões no [Changelog](/changelog).
