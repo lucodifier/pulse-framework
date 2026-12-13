@@ -47,6 +47,29 @@ Spec-First Rate = (Mudanças de média/alta complexidade precedidas por ADR, RFC
 
 ---
 
+## Exemplo Prático (com números reais)
+
+Fechando o retrato da **Squad Checkout** no mesmo ciclo mensal:
+
+- **Falhas detectadas no ciclo completo (`50` no total):**
+  - `18` barradas automaticamente pelo CI (linters, type checker, testes de contrato/comportamento) **antes** do review humano;
+  - `24` encontradas por revisores humanos durante o code review;
+  - `8` escaparam para produção.
+- **Mudanças de média/alta complexidade:** `10` entregas no mês, das quais apenas `3` foram precedidas por ADR, RFC ou especificação clara.
+
+### Aplicando nas fórmulas
+
+| Métrica | Cálculo | Resultado |
+| :--- | :--- | :--- |
+| **Taxa de Captura Pré-Review** | `(18 / 50) × 100` | **`36%`** *(64% ainda consomem revisão humana ou vazam)* |
+| **Spec-First Rate** | `(3 / 10) × 100` | **`30%`** |
+
+<Tip>
+  **Leitura integrada:** Como o CI só barrava `36%` dos erros e `70%` das entregas complexas começavam sem especificação clara, o peso inteiro caiu nos revisores humanos — gerando o efeito dominó que apareceu em **P**, **U**, **L** e **S**.
+</Tip>
+
+---
+
 ## Sinal de Alerta
 
 <Warning>

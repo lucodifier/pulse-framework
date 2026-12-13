@@ -61,6 +61,28 @@ Cruza três sinais simples da plataforma de código para identificar *rubber-sta
 
 ---
 
+## Exemplo Prático (com números reais)
+
+Ainda na **Squad Checkout**, analisando os dados do Git e do GitHub em uma janela de **30 dias**:
+
+- **Volume mergeado:** `12.000` linhas adicionadas; dessas, `3.240` foram alteradas ou revertidas em até 14–30 dias.
+- **PRs de manutenção/correção:** `18` PRs no mês, dos quais `6` receberam a tag `regenerated-ai` (correção por regeneração sem entendimento completo).
+- **Reviews:** tamanho mediano dos PRs subiu de `180` para `640 linhas`, enquanto o tempo médio de aprovação caiu para `6 minutos`, com `25%` de defeitos escapados pós-merge.
+
+### Aplicando nas fórmulas
+
+| Métrica | Cálculo | Resultado |
+| :--- | :--- | :--- |
+| **Code Churn (14–30 dias)** | `(3.240 / 12.000) × 100` | **`27%`** |
+| **Taxa de Correção Cega (*Vibe Loop*)** | `(6 / 18) × 100` | **`33,3%`** *(1 em cada 3 correções)* |
+| **Razão de Fadiga de Review** | `640 linhas` aprovadas em `6 min` + `25%` de escape | **Fadiga alta (*rubber-stamping*)** |
+
+<Tip>
+  **Leitura integrada:** Aprovar `640 linhas` em `6 minutos` significa revisar mais de 100 linhas por minuto — humanamente impossível com rigor. O resultado aparece semanas depois nos `27%` de *Code Churn* e nos `33,3%` de regenerações cegas.
+</Tip>
+
+---
+
 ## Sinal de Alerta
 
 <Warning>

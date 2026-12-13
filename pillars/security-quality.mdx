@@ -57,6 +57,28 @@ Mede o percentual de blocos de código duplicados adicionados em novos PRs em co
 
 ---
 
+## Exemplo Prático (com números reais)
+
+Na **Squad Checkout**, ao longo de um mês com **`40` PRs abertos**:
+
+- **Achados críticos e altos no CI:** `14` no total (`6` permissões excessivas/IAM, `5` falhas SAST de validação de entrada, `2` vulnerabilidades críticas em dependências SCA e `1` segredo exposto).
+- **Falhas descobertas após o merge / em produção:** `3` (`2` em revisão pós-deploy e `1` em pentest), somando **`17` falhas de segurança detectadas no período** (`14` no CI + `3` pós-merge).
+- **Duplicação de código:** novos PRs introduziram `9,4%` de blocos duplicados (contra uma linha de base histórica de `3,2%` no repositório).
+
+### Aplicando nas fórmulas
+
+| Métrica | Cálculo | Resultado |
+| :--- | :--- | :--- |
+| **Densidade de Vulnerabilidades** | `14 / 40` | **`0,35 achados/PR`** *(~1 falha grave a cada 3 PRs)* |
+| **Taxa de Escape de Segurança** | `(3 / 17) × 100` | **`17,6%`** |
+| **Índice de Duplicação (*Code Clones*)** | `9,4%` vs. baseline `3,2%` | **`+6,2 p.p.`** *(quase 3× a linha de base)* |
+
+<Tip>
+  **Leitura integrada:** A duplicação quase triplicou e quase 18% das falhas de segurança só foram encontradas depois do merge — consequência direta da fadiga de review exposta em [L — Loop Verification](/pillars/loop-verification).
+</Tip>
+
+---
+
 ## Sinal de Alerta
 
 <Warning>

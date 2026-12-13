@@ -48,6 +48,30 @@ TTU = Tempo médio entre o reconhecimento de um incidente ou bug de produção
 
 ---
 
+## Exemplo Prático (com números reais)
+
+Na mesma **Squad Checkout** (6 engenheiros), o time realizou o *Architecture Walkthrough* mensal nos **4 módulos críticos** do produto e consolidou os timestamps dos **4 incidentes** do mês:
+
+- **Matriz de Bus Factor Efetivo:**
+  - `Gateway de Pagamentos`: **`3`** engenheiros (saudável)
+  - `Antifraude`: **`2`** engenheiros (adequado)
+  - `Motor de Precificação`: **`1`** engenheiro (risco de gargalo)
+  - `Cálculo de Frete` *(reescrito recentemente com IA)*: **`0`** engenheiros (ninguém explica os fluxos de exceção sem perguntar ao agente)
+- **Timestamps dos 4 incidentes (Reconhecido → Causa Raiz Identificada):** `2h`, `5h`, `4h 30min` e `3h 30min`.
+
+### Aplicando nas fórmulas
+
+| Métrica | Cálculo | Resultado |
+| :--- | :--- | :--- |
+| **Bus Factor Efetivo (mínimo crítico)** | Menor valor entre os 4 módulos centrais | **`0`** *(em `Cálculo de Frete`)* |
+| **Time to Understand (TTU)** | `(2h + 5h + 4,5h + 3,5h) / 4` | **`3h 45min`** *(vs. `1h 10min` no trimestre anterior)* |
+
+<Tip>
+  **Leitura integrada:** O módulo `Cálculo de Frete` atingiu **Bus Factor Zero** e fez o TTU mais que triplicar — explicando exatamente por que o *MTTD* dominou o pilar [P — Production Lead Time](/pillars/production-lead-time).
+</Tip>
+
+---
+
 ## Sinal de Alerta
 
 <Warning>

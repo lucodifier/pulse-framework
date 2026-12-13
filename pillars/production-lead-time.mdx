@@ -48,6 +48,29 @@ MTTR = MTTD (tempo de diagnóstico) + MTTR-Fix (tempo de correção)
 
 ---
 
+## Exemplo Prático (com números reais)
+
+Considere a **Squad Checkout** (6 engenheiros, alto uso de agentes de IA) ao longo de uma quinzena de **14 dias**:
+
+- **Deploys em produção:** `20`
+- **Feature exemplo (*Cálculo de Frete*):** Lead Time Bruto de `1 dia`, mas exigiu `3,5 dias` somados em hotfixes e ajustes de estabilização nos 14 dias seguintes.
+- **Incidentes pós-deploy:** `4` dos `20` deploys geraram incidente em produção.
+- **Tempo de resposta dos 4 incidentes (média):** `4h 30min` no total, sendo `3h 45min` para descobrir a causa raiz (*MTTD*) e `45min` para corrigir e subir (*MTTR-Fix*).
+
+### Aplicando nas fórmulas
+
+| Métrica | Cálculo | Resultado |
+| :--- | :--- | :--- |
+| **Lead Time Líquido** (*Cálculo de Frete*) | `1 dia (bruto) + 3,5 dias (hotfixes em 14d)` | **`4,5 dias`** *(4,5× maior que o bruto)* |
+| **Taxa de Incidentes Pós-Deploy** | `(4 / 20) × 100` | **`20%`** |
+| **MTTR Fatiado** | `3h 45min (MTTD) + 45min (MTTR-Fix)` | **`83%` do tempo gasto em diagnóstico** |
+
+<Tip>
+  **Leitura integrada:** Se a liderança olhasse apenas o *Lead Time Bruto* (`1 dia`), comemoraria o ganho de velocidade. O **Lead Time Líquido (`4,5 dias`)** e o **MTTD de `83%`** revelam que o time está pagando o ganho inicial em estabilização pós-deploy.
+</Tip>
+
+---
+
 ## Sinal de Alerta
 
 <Warning>
