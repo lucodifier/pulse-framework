@@ -1,0 +1,70 @@
+name: Relato de Piloto
+description: Conte como foi aplicar o PULSE (total ou parcialmente) no seu time ou projeto.
+title: "[Piloto] "
+labels: ["piloto"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por pilotar o PULSE! Relatos parciais, negativos ou com dados aproximados são igualmente valiosos.
+        **Não inclua dados sensíveis da empresa nem métricas individuais de pessoas.**
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do PULSE utilizada
+      placeholder: "v0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto do time ou projeto
+      description: Tamanho do time (ou solo + agentes), domínio, stack e intensidade de uso de IA/agentes.
+    validations:
+      required: true
+  - type: dropdown
+    id: periodo
+    attributes:
+      label: Período de coleta
+      options:
+        - "Menos de 2 semanas"
+        - "2 a 4 semanas"
+        - "1 a 3 meses"
+        - "Mais de 3 meses"
+    validations:
+      required: true
+  - type: checkboxes
+    id: pilares
+    attributes:
+      label: Pilares coletados
+      options:
+        - label: "P — Production Lead Time"
+        - label: "U — Understanding"
+        - label: "L — Loop Verification"
+        - label: "S — Security & Quality"
+        - label: "E — Engineering Harness"
+  - type: textarea
+    id: dados
+    attributes:
+      label: Métricas coletadas
+      description: Valores obtidos (podem ser aproximados), como foram medidos e quais ferramentas/fontes usou (Git, CI, Jira etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: funcionou
+    attributes:
+      label: O que funcionou
+  - type: textarea
+    id: falhou
+    attributes:
+      label: O que não funcionou ou foi difícil de medir
+  - type: dropdown
+    id: citacao
+    attributes:
+      label: Este relato pode ser citado publicamente (de forma anônima) na documentação do PULSE?
+      options:
+        - "Sim, de forma anônima"
+        - "Sim, com crédito ao meu nome/empresa"
+        - "Não"
+    validations:
+      required: true

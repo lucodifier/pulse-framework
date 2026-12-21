@@ -29,6 +29,8 @@ O **PULSE** foi desenhado diretamente a partir desses cinco problemas reais do d
 
     **No dia a dia:** O gráfico de *Lead Time Bruto* parece extraordinário, enquanto o time vive apagando incêndios em produção e revisando diffs de milhares de linhas que ninguém consegue auditar cognitivamente.
 
+    **Evidência externa:** em um estudo controlado do [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025), 16 desenvolvedores experientes de projetos open source levaram **19% mais tempo** para concluir tarefas com IA, embora estimassem ter ficado cerca de 20% mais rápidos. É um recorte específico (início de 2025, repositórios maduros), mas mostra que a percepção de velocidade não é uma medida confiável.
+
     **Onde o PULSE atua:** [P — Production Lead Time](/pillars/production-lead-time) (*Lead Time Líquido*) e [L — Loop Verification](/pillars/loop-verification) (*Razão de Fadiga de Review*).
   </Accordion>
 
@@ -36,6 +38,8 @@ O **PULSE** foi desenhado diretamente a partir desses cinco problemas reais do d
     **O sintoma:** Agentes de IA são otimizados para produzir código que "funciona" rápido no caminho feliz — mas frequentemente introduzem permissões excessivas (*over-privileged*), validações frágeis, dependências redundantes e duplicação de lógica (*code clones*).
 
     **No dia a dia:** Sem barreiras automatizadas rigorosas, a superfície de ataque cresce proporcionalmente ao volume de código gerado, e a mesma vulnerabilidade ou regra de negócio é replicada em dezenas de arquivos.
+
+    **Evidência externa:** o relatório [GitClear 2025](https://www.gitclear.com/ai_assistant_code_quality_2025_research) (211 milhões de linhas alteradas entre 2020 e 2024) mostra linhas copiadas/coladas subindo de 8,3% para 12,3% das alterações entre 2021 e 2024, enquanto linhas movidas (um indicador de refatoração) caíram de cerca de 25% para menos de 10%.
 
     **Onde o PULSE atua:** [S — Security & Quality](/pillars/security-quality) (*Densidade de Vulnerabilidades*, *Taxa de Escape de Segurança* e *Code Clones*).
   </Accordion>
@@ -56,3 +60,13 @@ O **PULSE** foi desenhado diretamente a partir desses cinco problemas reais do d
 Todos esses sintomas compartilham a mesma causa raiz: **a produção de código descolou da capacidade humana de verificar e compreender o sistema**.
 
 Os cinco pilares do PULSE transformam esses riscos difusos em sinais objetivos que o time pode acompanhar quinzenalmente ou mensalmente. Comece explorando o primeiro pilar: [P — Production Lead Time](/pillars/production-lead-time).
+
+---
+
+## Referências
+
+- METR (2025). [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/).
+- GitClear (2025). [AI Copilot Code Quality: 2025 Research](https://www.gitclear.com/ai_assistant_code_quality_2025_research).
+- DORA (2025). [State of AI-assisted Software Development](https://dora.dev/dora-report-2025/).
+
+Os sintomas descritos acima são observações de campo do autor e de relatos públicos, não resultados medidos pelo PULSE. Veja as [Questões Abertas](/open-questions).

@@ -1,0 +1,43 @@
+name: Crítica de Métrica
+description: Aponte um problema em uma métrica, fórmula ou premissa do PULSE.
+title: "[Crítica] "
+labels: ["critica"]
+body:
+  - type: dropdown
+    id: pilar
+    attributes:
+      label: Pilar
+      options:
+        - "P — Production Lead Time"
+        - "U — Understanding"
+        - "L — Loop Verification"
+        - "S — Security & Quality"
+        - "E — Engineering Harness"
+        - "Guardrails / Adoção"
+        - "Framework como um todo"
+    validations:
+      required: true
+  - type: input
+    id: metrica
+    attributes:
+      label: Métrica ou trecho
+      placeholder: "Ex.: Taxa de Captura Pré-Review"
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual é o problema?
+      description: "Ex.: não é mensurável na prática, pode ser manipulada, mede outra coisa, sobrepõe outra métrica."
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência ou experiência
+      description: Dados, pesquisas ou experiência prática que sustentam a crítica.
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta (opcional)
+      description: Como você ajustaria, substituiria ou removeria a métrica.

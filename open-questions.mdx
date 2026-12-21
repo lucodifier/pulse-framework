@@ -1,0 +1,69 @@
+---
+title: "Questões Abertas"
+description: "Limitações conhecidas da v0.1 do PULSE e o que ainda precisa de validação em campo."
+icon: "circle-question"
+---
+
+<Note>
+  O PULSE v0.1 é uma **hipótese aberta**, não um padrão estabelecido. As fórmulas foram desenhadas a partir de observação de campo e de pesquisas públicas, mas **ainda não foram validadas com dados de pilotos**. Os exemplos com a *Squad Checkout* usam dados fictícios.
+
+  Esta página lista os pontos fracos que já conhecemos. Preferimos apontá-los antes de qualquer pessoa.
+</Note>
+
+---
+
+## 1. Taxa de Captura Pré-Review: o numerador quase nunca é registrado
+
+**Pilar:** [E — Engineering Harness](/pillars/engineering-harness)
+
+Uma falha barrada pelo CI raramente vira um registro: o build quebra, alguém corrige e o evento desaparece no histórico de execuções. Além disso, o denominador mistura unidades diferentes (falha de lint ou teste no CI × bug encontrado em review × incidente em produção), que não têm o mesmo peso.
+
+**Em aberto:** como contar falhas de CI de forma barata e comparável? Contar *execuções de pipeline com falha por PR* é um proxy aceitável?
+
+## 2. Taxa de Correção Cega depende de autodeclaração
+
+**Pilar:** [L — Loop Verification](/pillars/loop-verification)
+
+A métrica pede que a pessoa marque o próprio PR como "regeneração por falta de entendimento" (tag `regenerated-ai`). Isso tende a ser subnotificado, justamente o efeito de Goodhart que os [Guardrails](/adoption/guardrails) tentam evitar.
+
+**Em aberto:** existe um sinal indireto, como PR de correção que reescreve mais de X% do arquivo original em até N dias, que dispense a autodeclaração?
+
+## 3. Sobreposição entre TTU (U) e MTTD (P)
+
+**Pilares:** [U — Understanding](/pillars/understanding) e [P — Production Lead Time](/pillars/production-lead-time)
+
+O *Time to Understand* e o *MTTD* do *MTTR Fatiado* medem praticamente o mesmo intervalo: do reconhecimento do incidente até a causa raiz. Na prática, o mesmo dado aparece duas vezes, o que infla o peso desse sinal na leitura integrada.
+
+**Em aberto:** o TTU deveria medir outra coisa (por exemplo, o tempo para explicar um módulo sem incidente) ou um dos dois deveria ser removido?
+
+## 4. O modelo pressupõe code review humano
+
+**Pilares:** [L](/pillars/loop-verification) e [E](/pillars/engineering-harness)
+
+Várias métricas (Razão de Fadiga de Review, Captura *Pré-Review*) assumem que todo PR passa por uma pessoa revisora. Fluxos em que agentes abrem, revisam e fazem merge com pouca ou nenhuma revisão humana ficam fora do modelo.
+
+**Em aberto:** quais sinais substituem a revisão humana quando ela não existe ou é amostral?
+
+## 5. Cenário solo + agentes
+
+**Pilares:** [U](/pillars/understanding), [L](/pillars/loop-verification)
+
+Em projetos com uma única pessoa e vários agentes de IA, o *Bus Factor Efetivo* é 1 por definição e a fadiga de review vira auto-revisão. O PULSE foi desenhado para squads, mas esse cenário é cada vez mais comum.
+
+**Em aberto:** quais indicadores continuam válidos, quais precisam de adaptação (por exemplo, TTU após semanas sem tocar no módulo) e quais deixam de fazer sentido? O primeiro piloto do autor será exatamente nesse cenário.
+
+## 6. Ausência de validação empírica
+
+**Todos os pilares**
+
+Nenhuma métrica do PULSE foi, até agora, correlacionada com resultados reais (incidentes, retrabalho, satisfação do time) em mais de um contexto. As faixas de leitura e os "sinais de alerta" são hipóteses.
+
+**Em aberto:** quais indicadores realmente antecipam problemas? Quais são ruído? Isso só se responde com pilotos.
+
+---
+
+## Como contribuir
+
+- **Pilotou o PULSE (mesmo parcialmente)?** Abra um [Relato de Piloto](https://github.com/lucodifier/pulse-framework/issues/new?template=relato-de-piloto.yml).
+- **Discorda de uma métrica ou fórmula?** Abra uma [Crítica de Métrica](https://github.com/lucodifier/pulse-framework/issues/new?template=critica-de-metrica.yml).
+- Mudanças de fórmula ou de pilar entram a partir da **v0.2**, com base nos dados e nas críticas registrados nas issues. Acompanhe no [Changelog](/changelog).

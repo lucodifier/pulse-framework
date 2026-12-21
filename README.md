@@ -9,9 +9,9 @@
 <br />
 <br />
 
-**Padrão aberto de medição de engenharia de software para times na era da IA.**
+**Proposta aberta de medição de engenharia de software para times na era da IA — RFC v0.1, buscando times para pilotar.**
 
-[![Versão](https://img.shields.io/badge/versão-v0.1%20(RFC)-6366F1?style=flat-square)](./changelog.mdx)
+[![Versão](https://img.shields.io/badge/versão-v0.1.1%20(RFC)-6366F1?style=flat-square)](./changelog.mdx)
 [![Docs](https://img.shields.io/badge/docs-Mintlify-090B11?style=flat-square&logo=mintlify&logoColor=818CF8)](https://pulse-cab79c04.mintlify.site/introduction)
 [![License](https://img.shields.io/github/license/lucodifier/pulse-framework?style=flat-square&color=4F46E5)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-22D3EE?style=flat-square)](https://github.com/lucodifier/pulse-framework/pulls)
@@ -63,6 +63,7 @@ A especificação completa vive neste repositório em arquivos **MDX** e é publ
 - **Fonte única da verdade:** toda evolução da métrica passa por Git (commits, PRs e releases).
 - **Publicação contínua:** cada merge na branch `main` atualiza automaticamente o site oficial no Mintlify.
 - **Comece em 1 semana:** siga o [Protocolo MVP](./adoption/mvp-collection.mdx) com 1 indicador prático por pilar.
+- **Limitações declaradas:** a v0.1 é uma hipótese sem pilotos publicados. Os exemplos com a *Squad Checkout* usam dados fictícios. Veja as [Questões Abertas](./open-questions.mdx) e [relate seu piloto](https://github.com/lucodifier/pulse-framework/issues/new?template=relato-de-piloto.yml).
 
 ### Estrutura do Repositório
 
@@ -71,6 +72,7 @@ pulse-framework/
 ├── docs.json                       # Configuração do Mintlify (tema dark, cores, navegação)
 ├── introduction.mdx                # Manifesto + posicionamento (DORA / SPACE / PULSE)
 ├── problems.mdx                    # Os 5 problemas reais que o PULSE resolve
+├── open-questions.mdx              # Questões abertas e limitações conhecidas da v0.1
 ├── pillars/
 │   ├── production-lead-time.mdx    # P — Production Lead Time
 │   ├── understanding.mdx           # U — Understanding
