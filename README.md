@@ -9,7 +9,7 @@
 <br />
 <br />
 
-**Proposta aberta de medição de engenharia de software para times na era da IA — RFC v0.1, buscando times para pilotar.**
+**Proposta aberta de medição de engenharia de software para times na era da IA — RFC pública, buscando times para pilotar.**
 
 [![Versão](https://img.shields.io/badge/versão-v0.1.1%20(RFC)-6366F1?style=flat-square)](./changelog.mdx)
 [![Docs](https://img.shields.io/badge/docs-Mintlify-090B11?style=flat-square&logo=mintlify&logoColor=818CF8)](https://pulse-cab79c04.mintlify.site/introduction)
